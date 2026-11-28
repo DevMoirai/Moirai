@@ -1,5 +1,4 @@
 package com.moirai.moirai.veriyapilari;
-
 import java.util.Arrays;
 import java.util.NoSuchElementException;
 
