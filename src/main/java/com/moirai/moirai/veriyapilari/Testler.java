@@ -17,8 +17,7 @@ public class Testler {
     public static void main(String[] args) {
         yiginTesti();
         kuyrukTesti();
-        hashTesti(16);
-        hashTesti(1); // Hepsi aynı zincire düşer.
+        // Hash tablosu testleri: src/test/.../HashTablosuTest.java (JUnit)
         grafTesti();
         System.out.println(hata == 0 ? "\nTüm testler geçti." : "\nHatalı test sayısı: " + hata);
     }
@@ -55,25 +54,6 @@ public class Testler {
         kontrol("boşaldıktan sonra cikar", 5, k.cikar());
         kontrol("boşaldıktan sonra cikar", 6, k.cikar());
         kontrol("bosMu", true, k.bosMu());
-    }
-
-    private static void hashTesti(int kapasite) {
-        System.out.println("--- Hash tablosu (kapasite " + kapasite + ") ---");
-        HashTablosu h = new HashTablosu(kapasite);
-        kontrol("ekle", true, h.ekle("2026001", "Ali"));
-        kontrol("ekle", true, h.ekle("2026017", "Ayşe"));
-        kontrol("ekle", true, h.ekle("2026003", "Veli"));
-        kontrol("bul", "Ali", h.bul("2026001"));
-        kontrol("bul", "Ayşe", h.bul("2026017"));
-        kontrol("bul", "Veli", h.bul("2026003"));
-        kontrol("tekrar ekleme reddi", false, h.ekle("2026001", "Başkası"));
-        kontrol("boyut", 3, h.getBoyut());
-        kontrol("olmayanı sil", false, h.sil("2026999"));
-        kontrol("sil", true, h.sil("2026017"));
-        kontrol("silineni ara", null, h.bul("2026017"));
-        kontrol("kalan duruyor", "Ali", h.bul("2026001"));
-        kontrol("kalan duruyor", "Veli", h.bul("2026003"));
-        kontrol("boyut", 2, h.getBoyut());
     }
 
     private static void grafTesti() {
