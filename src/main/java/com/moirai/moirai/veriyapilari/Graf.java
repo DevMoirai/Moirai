@@ -197,4 +197,80 @@ public class Graf {
         }
         return sonuc;
     }
+
+    /**
+     * onKosul → ders kenarı eklenirse döngü oluşur mu?
+     * ders'ten onKosul'a zaten bir yol varsa, yeni kenar döngüyü kapatır.
+     * Örnek: BM101 → BM102 → BM201 varken BM201 → BM101 eklemek döngü olur.
+     * DFS ile gezer. O(V + E) kenar gezer; komşunun indeksi indeksBul ile bulunduğu için
+     * en kötü durumda O(V · (V + E)).
+     */
+    public boolean donguOlusturur(String onKosul, String ders) {
+        if (onKosul.equals(ders)) {
+            return true;
+        }
+        int baslangic = indeksBul(ders);
+        if (baslangic == -1 || indeksBul(onKosul) == -1) {
+            return false;
+        }
+        boolean[] ziyaret = new boolean[dersSayisi];
+        return yolVarMi(baslangic, onKosul, ziyaret);
+    }
+
+    /** DFS: i numaralı dersten hedef derse giden bir yol var mı? (özyinelemeli) */
+    private boolean yolVarMi(int i, String hedef, boolean[] ziyaret) {
+        ziyaret[i] = true;
+        GrafDugumu gezen = komsular[i];
+        while (gezen != null) {
+            if (gezen.ders.equals(hedef)) {
+                return true;
+            }
+            int k = indeksBul(gezen.ders);
+            if (!ziyaret[k] && yolVarMi(k, hedef, ziyaret)) {
+                return true;
+            }
+            gezen = gezen.sonraki;
+        }
+        return false;
+    }
+
+    /**
+     * Dersin bütün ön koşulları: doğrudan olanlar ve onların ön koşulları (zincirin tamamı).
+     * Ders yoksa boş dizi. Ters yönde DFS.
+     */
+    public String[] tumOnKosulZinciri(String ders) {
+        if (indeksBul(ders) == -1) {
+            return new String[0];
+        }
+        boolean[] isaretli = new boolean[dersSayisi];
+        geriyeGez(ders, isaretli);
+
+        int adet = 0;
+        for (int k = 0; k < dersSayisi; k++) {
+            if (isaretli[k]) {
+                adet++;
+            }
+        }
+        String[] sonuc = new String[adet];
+        int j = 0;
+        for (int k = 0; k < dersSayisi; k++) {
+            if (isaretli[k]) {
+                sonuc[j] = dersler[k];
+                j++;
+            }
+        }
+        return sonuc;
+    }
+
+    /** Ters yönde DFS: dersin ön koşullarını işaretler, sonra onların ön koşullarına iner. */
+    private void geriyeGez(String ders, boolean[] isaretli) {
+        String[] onKosullar = onKosullariGetir(ders);
+        for (int a = 0; a < onKosullar.length; a++) {
+            int k = indeksBul(onKosullar[a]);
+            if (!isaretli[k]) {
+                isaretli[k] = true;
+                geriyeGez(onKosullar[a], isaretli);
+            }
+        }
+    }
 }
