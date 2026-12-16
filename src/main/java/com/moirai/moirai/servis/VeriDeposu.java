@@ -1,0 +1,33 @@
+package com.moirai.moirai.servis;
+import com.moirai.moirai.model.Ders;
+import com.moirai.moirai.model.Ogrenci;
+import com.moirai.moirai.veriyapilari.Graf;
+import com.moirai.moirai.veriyapilari.HashTablosu;
+import com.moirai.moirai.veriyapilari.kuyruk.Kuyruk;
+
+
+public final class VeriDeposu {
+    private static final VeriDeposu ORNEK = new VeriDeposu();
+
+    private VeriDeposu(){
+    }
+    public static VeriDeposu al(){
+        return ORNEK;
+    }
+    public final HashTablosu<Ogrenci> ogrenciler=new HashTablosu<>();
+    public final HashTablosu<Ders> dersler = new HashTablosu<>();
+    public final Graf onKosulGrafi = new Graf(16);
+    public final HashTablosu<Kuyruk<String>> beklemeListeleri=new HashTablosu<>();
+
+    private boolean degisti=false;
+
+    public void degistiIsaretle(){
+        degisti=true;
+    }
+    public boolean degistiMi(){
+        return degisti;
+    }
+    public void kaydedildi(){
+        degisti=false;
+    }
+}
