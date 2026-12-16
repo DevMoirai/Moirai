@@ -142,4 +142,45 @@ class GrafTest {
         assertEquals("[]", sirali(g.tumOnKosulZinciri("BM101")));
         assertEquals("[]", sirali(g.tumOnKosulZinciri("YOK")));
     }
+    // ---- Topolojik sıralama (Kahn) ----
+
+    /** Sıralamada a, b'den önce mi geliyor? */
+    private boolean once(String[] sira, String a, String b) {
+        int ia = -1;
+        int ib = -1;
+        for (int i = 0; i < sira.length; i++) {
+            if (sira[i].equals(a)) {
+                ia = i;
+            }
+            if (sira[i].equals(b)) {
+                ib = i;
+            }
+        }
+        return ia != -1 && ib != -1 && ia < ib;
+    }
+
+    @Test
+    void topolojikSiralaOnKosullarOnceGelir() {
+        Graf g = ornekGraf();
+        String[] sira = g.topolojikSirala();
+        assertNotNull(sira);
+        assertEquals(5, sira.length);
+        assertTrue(once(sira, "BM101", "BM102"));
+        assertTrue(once(sira, "BM102", "BM201"));
+        assertTrue(once(sira, "MT101", "BM201"));
+        assertTrue(once(sira, "BM201", "BM203"));
+    }
+
+    @Test
+    void topolojikSiralaDonguVarsaNull() {
+        Graf g = ornekGraf();
+        g.kenarEkle("BM203", "BM101"); // kenarEkle döngüyü kontrol etmez, bilerek döngü kuruyoruz
+        assertNull(g.topolojikSirala());
+    }
+
+    @Test
+    void topolojikSiralaBosGraf() {
+        Graf g = new Graf(4);
+        assertEquals(0, g.topolojikSirala().length);
+    }
 }
