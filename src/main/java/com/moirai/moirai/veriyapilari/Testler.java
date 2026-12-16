@@ -1,7 +1,10 @@
 package com.moirai.moirai.veriyapilari;
 import java.util.Arrays;
+import java.util.NoSuchElementException;
 
-/** Dört yapının testleri. Çalıştırma: javac *.java && java Testler */
+/**
+ * Dört yapının testleri. Çalıştırma: javac *.java && java Testler
+ */
 public class Testler {
 
     private static int hata = 0;
@@ -32,7 +35,15 @@ public class Testler {
         kontrol("cek", 3, y.cek());
         kontrol("cek", 2, y.cek());
         kontrol("cek", 1, y.cek());
-        kontrol("boş yığında cek", null, y.cek());
+        try {
+            y.cek();
+            System.out.println("HATA: istisna bekleniyordu");
+            hata++;
+
+        } catch (NoSuchElementException e) {
+            System.out.println("bos yiginda cek: OK");
+        }
+
         kontrol("bosMu", true, y.bosMu());
     }
 
