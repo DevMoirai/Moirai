@@ -1,0 +1,153 @@
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.control.Button?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.moirai.moirai.gui.AnaSayfaController"
+            fitToWidth="true" hbarPolicy="NEVER" styleClass="page-scroll">
+    <VBox styleClass="page">
+        <Label text="Ana Sayfa" styleClass="page-title"/>
+        <Label text="Moirai OBS yönetici paneline Hoş Geldiniz. Veriler veriler.obl dosyasına yüklendi."
+               styleClass="page-subtitle">
+            <VBox.margin>
+                <Insets top="4" bottom="20"/>
+            </VBox.margin>
+        </Label>
+
+        <!--İstatistik Kartları -->
+        <HBox spacing="12">
+            <VBox spacing="2" styleClass="card" HBox.hgrow="ALWAYS" prefWidth="0" minWidth="150" maxWidth="-Infinity">
+                <Label text="Kayıtlı Öğrenci" styleClass="stat-label"/>
+                <Label text="7" styleClass="state-value"/>
+                <Hyperlink text="Öğrencileri Yönet →" styleClass="start-link"/>
+            </VBox>
+            <VBox spacing="2" styleClass="card" HBox.hgrow="ALWAYS" prefWidth="0" minWidth="150" maxWidth="-Infinity">
+                <Label text="Tanımlı ders" styleClass="stat-label"/>
+                <Label text="8" styleClass="stat-value"/>
+                <Hyperlink text="Dersleri Yönet →" styleClass="stat-link"/>
+            </VBox>
+            <VBox spacing="2" styleClass="card" HBox.hgrow="ALWAYS" prefWidth="0" minWidth="150" maxWidth="-Infinity">
+                <Label text="Açık Şube" styleClass="stat-label"/>
+                <Label text="6" styleClass="stat-value"/>
+                <Hyperlink text="Şubeleri Yönet →" styleClass="stat-link"/>
+            </VBox>
+            <VBox spacing="2" styleClass="card" HBox.hgrow="ALWAYS" prefWidth="0" minWidth="150" maxWidth="-Infinity">
+                <Label text="Ders Kaydı" styleClass="stat-label"/>
+                <Label text="14" styleClass="stat-value"/>
+                <Hyperlink text="Kayıtları Yönet →" styleClass="stat-link"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="16" alignment="TOP_LEFT" fillHeight="false">
+            <VBox.margin>
+                <Insets top="16" bottom="16"/>
+            </VBox.margin>
+
+            <!-- Şube Doluluğu -->
+            <VBox spacing="16" styleClass="card" HBox.hgrow="ALWAYS" prefWidth="495">
+                <Label text="Şube Doluluğu" styleClass="card-title"/>
+                <GridPane vgap="12">
+                    <columnConstraints>
+                        <ColumnConstraints prefWidth="84" minWidth="84" maxWidth="84"/>
+                        <ColumnConstraints prefWidth="205" minWidth="205" maxWidth="205"/>
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="40"/>
+                        <ColumnConstraints prefWidth="52" minWidth="52" maxWidth="52" halignment="RIGHT"/>
+                    </columnConstraints>
+
+                    <Label text="BM101-1" styleClass="branch-code" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <Label text="Programlamaya Giriş" styleClass="branch-name" GridPane.rowIndex="0"
+                           GridPane.columnIndex="1"/>
+                    <ProgressBar progress="0.8667" prefWidth="40" maxWidth="-Infinity" styleClass="fill-bar"
+                                 GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                    <Label text="52/60" styleClass="branch-count" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                    <Label text="BM102-1" styleClass="branch-code" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <Label text="Nesneya Dayalı Programlama" styleClass="branch-name" GridPane.rowIndex="1"
+                           GridPane.columnIndex="1"/>
+                    <ProgressBar progress="0.775" prefWidth="40" maxWidth="-Infinity" styleClass="fill-bar"
+                                 GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                    <Label text="31/40" styleClass="branch-count" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                    <Label text="BM201-1" styleClass="branch-code" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <Label text="Veri Yapıları" styleClass="branch-name" GridPane.rowIndex="2"
+                           GridPane.columnIndex="1"/>
+                    <ProgressBar progress="0.95" prefWidth="40" maxWidth="-Infinity" styleClass="fill-bar"
+                                 GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                    <Label text="38/40" styleClass="branch-count" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+                    <Label text="BM203-1" styleClass="branch-code" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <Label text="Algoritma Analizi" styleClass="branch-name" GridPane.rowIndex="3"
+                           GridPane.columnIndex="1"/>
+                    <ProgressBar progress="1.0" prefWidth="40" maxWidth="-Infinity" styleClass="fill-bar, full"
+                                 GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                    <Label text="30/30" styleClass="branch-count" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+
+                    <Label text="BM205-1" styleClass="branch-code" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <Label text="Ayrık Matematik" styleClass="branch-name" GridPane.rowIndex="4"
+                           GridPane.columnIndex="1"/>
+                    <ProgressBar progress="0.6286" prefWidth="40" maxWidth="-Infinity" styleClass="fill-bar"
+                                 GridPane.rowIndex="4" GridPane.columnIndex="2"/>
+                    <Label text="22/35" styleClass="branch-count" GridPane.rowIndex="4" GridPane.columnIndex="3"/>
+
+                    <Label text="MT101-1" styleClass="branch-code" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <Label text="Matematik I" styleClass="branch-name" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                    <ProgressBar progress="0.75" prefWidth="40" maxWidth="-Infinity" styleClass="fill-bar"
+                                 GridPane.rowIndex="5" GridPane.columnIndex="2"/>
+                    <Label text="45/60" styleClass="branch-count" GridPane.rowIndex="5" GridPane.columnIndex="3"/>
+
+                </GridPane>
+
+            </VBox>
+
+            <!-- Dikkat Edilmesi Gerekenler -->
+            <VBox spacing="12" styleClass="card" minWidth="300" prefWidth="300" maxWidth="300">
+                <Label text="Dikkat Edilmesi Gerekenler" styleClass="card-title"/>
+                <VBox spacing="8">
+                    <HBox spacing="11" alignment="CENTER_LEFT" styleClass="alert-row">
+                        <Circle radius="3.5" styleClass="dot-warning"/>
+                        <Label text="3 öğrenci bekleme listesinde" styleClass="alert-text"/>
+                    </HBox>
+                    <HBox spacing="11" alignment="CENTER_LEFT" styleClass="alert-row">
+                        <Circle radius="3.5" styleClass="dot-critical"/>
+                        <Label text="2 öğrencinin GNO'su 2.00 altında" styleClass="alert-text"/>
+                    </HBox>
+                    <HBox spacing="11" alignment="CENTER_LEFT" styleClass="alert-row">
+                        <Circle radius="3.5" styleClass="dot-warning"/>
+                        <Label text="BM203-1 şubesi dolu(30/30)" styleClass="alert-text"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </HBox>
+
+        <!-- Hızlı İşlemler -->
+        <VBox spacing="12" styleClass="card">
+            <Label text="Hızlı İşlemler" styleClass="card-title"/>
+            <FlowPane hgap="8" vgap="8">
+                <Button text="+ Öğrenci Ekle" styleClass="quick-button"/>
+                <Button text="+ Ders Ekle" styleClass="quick-button"/>
+                <Button text="+ Şube aç" styleClass="quick-button"/>
+                <Button text="+ Derse Kaydet" styleClass="quick-button"/>
+                <Button text="+ Not Gir" styleClass="quick-button"/>
+                <Button text="+ Dönem planı oluştur" styleClass="quick-button"/>
+            </FlowPane>
+        </VBox>
+    </VBox>
+</ScrollPane>
+
+
+
+
+
+
+
+

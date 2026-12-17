@@ -1,8 +1,11 @@
 module com.moirai.moirai {
     requires javafx.controls;
     requires javafx.fxml;
+    requires jdk.httpserver;
+
 
     opens com.moirai.moirai to javafx.fxml;
+    opens com.moirai.moirai.gui to javafx.fxml;
     exports com.moirai.moirai;
 
     // JUnit testlerinin bu paketlere girebilmesi için
