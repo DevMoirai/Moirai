@@ -1,0 +1,5 @@
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Label?>
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" styleClass="page" fx:controller="com.moirai.moirai.gui.KayitController">
+    <Label text="Ders Kayıtları" styleClass="page-title"/>
+</VBox>
