@@ -3,6 +3,7 @@ package com.moirai.moirai.servis;
 import com.moirai.moirai.model.Ogrenci;
 import com.moirai.moirai.veriyapilari.BagliListe;
 import com.moirai.moirai.veriyapilari.MergeSort;
+import com.moirai.moirai.veriyapilari.OncelikKuyrugu;
 import java.text.Collator;
 import java.util.Comparator;
 import java.util.Locale;
@@ -11,6 +12,7 @@ import java.util.Locale;
 public final class OgrenciServisi {
 
     private static final Locale TR = Locale.forLanguageTag("tr");
+    private static final double RISK_SINIRI = 2.00;
 
     private OgrenciServisi() {
         // Bütün metotlar static, nesne oluşturulmaz.
@@ -96,6 +98,29 @@ public final class OgrenciServisi {
                 throw new IslemHatasi("Bilinmeyen sıralama ölçütü: " + olcut);
         }
         return MergeSort.sirala(tumu(), k);
+    }
+
+    /** GNO'su en yüksek n öğrenci; n'den az öğrenci varsa hepsi. O(N + n log N), N: öğrenci sayısı */
+    public static BagliListe<Ogrenci> enYuksekGno(int n) {
+        OncelikKuyrugu<Ogrenci> heap = OncelikKuyrugu.kur(tumu(),
+                (a, b) -> Double.compare(a.getGno(), b.getGno()));
+        BagliListe<Ogrenci> sonuc = new BagliListe<>();
+        while (sonuc.boyut() < n && !heap.bosMu()) {
+            sonuc.ekle(heap.enBuyuguCikar());
+        }
+        return sonuc;
+    }
+
+    /** GNO'su 2.00'ın altındakiler, en düşük önde. */
+    public static BagliListe<Ogrenci> riskliOgrenciler() {
+        // Ters karşılaştırıcı: heap'in "en büyüğü" GNO'su en düşük öğrenci olur.
+        OncelikKuyrugu<Ogrenci> heap = OncelikKuyrugu.kur(tumu(),
+                (a, b) -> Double.compare(b.getGno(), a.getGno()));
+        BagliListe<Ogrenci> sonuc = new BagliListe<>();
+        while (!heap.bosMu() && heap.bak().getGno() < RISK_SINIRI) {
+            sonuc.ekle(heap.enBuyuguCikar());
+        }
+        return sonuc;
     }
 
     /** Dosyadan okunan öğrenciyi kontrol yapmadan ekler (açılışta kullanılır). */

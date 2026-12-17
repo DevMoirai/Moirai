@@ -93,6 +93,21 @@ class OgrenciServisiTest {
     }
 
     @Test
+    void enYuksekGno() {
+        assertEquals("23", numaralar(OgrenciServisi.enYuksekGno(2)));
+        assertEquals("231", numaralar(OgrenciServisi.enYuksekGno(10)), "n öğrenci sayısından büyük");
+        assertEquals("", numaralar(OgrenciServisi.enYuksekGno(0)));
+    }
+
+    @Test
+    void riskliOgrencilerEnDusukOnde() {
+        OgrenciServisi.ekle(ogrenci("2026004", "Ece", "Su", 2.00)); // sınırda, riskli değil
+        OgrenciServisi.ekle(ogrenci("2026005", "Can", "Er", 1.20));
+        assertEquals("51", numaralar(OgrenciServisi.riskliOgrenciler()));
+        assertEquals(5, OgrenciServisi.tumu().boyut(), "rapor öğrencileri silmemeli");
+    }
+
+    @Test
     void degisiklikIsaretlenir() {
         VeriDeposu.al().kaydedildi();
         OgrenciServisi.sil("2026001");
