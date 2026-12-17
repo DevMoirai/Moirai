@@ -44,20 +44,19 @@ public final class MergeSort {
         }
     }
 
-    // BagliListe (Zelal) main'e girince yorumdan çıkar:
-    // /** Listeyi değiştirmez, sıralı yeni bir liste döner. */
-    // @SuppressWarnings("unchecked")
-    // public static <T> BagliListe<T> sirala(BagliListe<T> liste, Comparator<? super T> k) {
-    //     Object[] dizi = new Object[liste.boyut()];
-    //     int i = 0;
-    //     for (T eleman : liste) { // get(i) ile gezmek O(n^2) olurdu
-    //         dizi[i++] = eleman;
-    //     }
-    //     sirala(dizi, (Comparator<Object>) k);
-    //     BagliListe<T> sonuc = new BagliListe<>();
-    //     for (Object eleman : dizi) {
-    //         sonuc.ekle((T) eleman);
-    //     }
-    //     return sonuc;
-    // }
+    /** Listeyi değiştirmez, sıralı yeni bir liste döner. */
+    @SuppressWarnings("unchecked")
+    public static <T> BagliListe<T> sirala(BagliListe<T> liste, Comparator<? super T> k) {
+        Object[] dizi = new Object[liste.boyut()];
+        int i = 0;
+        for (T eleman : liste) { // get(i) ile gezmek O(n^2) olurdu
+            dizi[i++] = eleman;
+        }
+        sirala(dizi, (Comparator<Object>) k);
+        BagliListe<T> sonuc = new BagliListe<>();
+        for (Object eleman : dizi) {
+            sonuc.ekle((T) eleman);
+        }
+        return sonuc;
+    }
 }

@@ -156,12 +156,11 @@ public class AVLAgaci {
         return doldur(d.sag, dizi, i);
     }
 
-    // BagliListe (Zelal) main'e girince yorumdan çıkar:
-    // public BagliListe<Ogrenci> siraliListe() {
-    //     BagliListe<Ogrenci> liste = new BagliListe<>();
-    //     for (Ogrenci o : siraliDizi()) {
-    //         liste.ekle(o);
-    //     }
-    //     return liste;
-    // }
+    public BagliListe<Ogrenci> siraliListe() {
+        BagliListe<Ogrenci> liste = new BagliListe<>();
+        for (Ogrenci o : siraliDizi()) {
+            liste.ekle(o);
+        }
+        return liste;
+    }
 }
