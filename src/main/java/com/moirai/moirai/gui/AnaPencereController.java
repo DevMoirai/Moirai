@@ -1,6 +1,7 @@
 package com.moirai.moirai.gui;
 
 import com.moirai.moirai.MoiraiApp;
+import com.moirai.moirai.servis.VeriDeposu;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -37,6 +38,7 @@ public class AnaPencereController {
                 b.getStyleClass().remove("active");
             }
             aktifButon.getStyleClass().add("active");
+            sayacGuncelle();
         } catch (IOException e) {
             Uyari.hata("Sayfa açılmadı: " + fxml);
         }
@@ -71,6 +73,16 @@ public class AnaPencereController {
     public static void durumYaz(String mesaj){
         if(ornek != null){
             ornek.durumYazisi.setText(mesaj);
+        }
+    }
+    public static void sayacGuncelle(){
+        if (ornek!=null){
+            VeriDeposu d=VeriDeposu.al();
+            ornek.sayacYazisi.setText(
+                    "Öğrenci: " + d.ogrenciler.getBoyut()
+                    + " · Ders: " +d.dersler.getBoyut()
+                    + " · Not: " +d.notlar.boyut()
+            );
         }
     }
 

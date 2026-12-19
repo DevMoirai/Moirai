@@ -36,7 +36,7 @@ class YiginTest {
         Yigin<Integer> yigin = new Yigin<>();
         assertThrows(NoSuchElementException.class, yigin::cek);
         assertThrows(NoSuchElementException.class, yigin::bak);
-        assertThrows(NoSuchElementException.class, () -> yigin.it(null));
+        assertThrows(NullPointerException.class, () -> yigin.it(null));
     }
 }
 

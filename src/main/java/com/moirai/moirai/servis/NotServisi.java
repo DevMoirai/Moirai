@@ -201,7 +201,7 @@ public final class NotServisi {
         }
         int eskiPuan=kayit.getPuan();
         kayit.setPuan(yeniPuan);
-        VeriDeposu.al().geriAlYigini.it(new NotIslemi("DÜZELT",kayit,eskiPuan));
+        VeriDeposu.al().geriAlYigini.it(new NotIslemi("DUZELT",kayit,eskiPuan));
         gnoHesapla(ogrNo);
         VeriDeposu.al().degistiIsaretle();
     }
@@ -211,7 +211,7 @@ public final class NotServisi {
             throw new IslemHatasi("Silinecek not kaydı bulunamadı.");
         }
         VeriDeposu.al().notlar.sil(kayit);
-        VeriDeposu.al().geriAlYigini.it(new NotIslemi("SİL",kayit,kayit.getPuan()));
+        VeriDeposu.al().geriAlYigini.it(new NotIslemi("SIL",kayit,kayit.getPuan()));
         gnoHesapla(ogrNo);
         VeriDeposu.al().degistiIsaretle();
     }
