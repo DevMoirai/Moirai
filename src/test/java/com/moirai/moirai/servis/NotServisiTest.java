@@ -64,7 +64,7 @@ class NotServisiTest {
         assertFalse(NotServisi.dersiGectiMi("2026001","BM201"));
 
         NotServisi.notDuzelt("2026001","BM201","2026-GUZ",60);
-        assertTrue(NotServisi.dersiGectiMi("2026002","BM201"));
+        assertTrue(NotServisi.dersiGectiMi("2026001","BM201"));
 
         assertThrows(IslemHatasi.class, () -> NotServisi.notGir("2026001", "BM201", 105, "2026-BAHAR"));
 
