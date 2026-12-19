@@ -1,4 +1,5 @@
 package com.moirai.moirai.veriyapilari;
+import com.moirai.moirai.veriyapilari.kuyruk.Kuyruk;
 /** Grafları oluşturuyoruz: Her düğüm bir dersi, her kenar bir ön koşul ilişkisini temsil eder. */
 
 public class Graf {
@@ -272,5 +273,57 @@ public class Graf {
                 geriyeGez(onKosullar[a], isaretli);
             }
         }
+    }
+    /**
+     * Topolojik sıralama (Kahn algoritması): her ders, bütün ön koşullarından SONRA gelir.
+     * 1) Her dersin giriş derecesini (kaç ön koşulu olduğunu) say.
+     * 2) Derecesi 0 olanları (ön koşulu olmayanları) kuyruğa koy.
+     * 3) Kuyruktan çek, sonuca yaz, açtığı derslerin derecesini 1 azalt; 0'a düşeni kuyruğa koy.
+     * 4) Sonuçtaki ders sayısı dersSayisi'nden azsa grafta döngü var: null döner.
+     * O(V + E) adım; komşunun indeksi indeksBul ile bulunduğu için en kötü O(V · (V + E)).
+     */
+    public String[] topolojikSirala() {
+        // 1) Giriş dereceleri
+        int[] girisDerecesi = new int[dersSayisi];
+        for (int i = 0; i < dersSayisi; i++) {
+            GrafDugumu gezen = komsular[i];
+            while (gezen != null) {
+                girisDerecesi[indeksBul(gezen.ders)]++;
+                gezen = gezen.sonraki;
+            }
+        }
+
+        // 2) Ön koşulu olmayanlar kuyruğa
+        Kuyruk<String> kuyruk = new Kuyruk<>();
+        for (int i = 0; i < dersSayisi; i++) {
+            if (girisDerecesi[i] == 0) {
+                kuyruk.enqueue(dersler[i]);
+            }
+        }
+
+        // 3) Kuyruk boşalana kadar
+        String[] sonuc = new String[dersSayisi];
+        int adet = 0;
+        while (!kuyruk.isEmpty()) {
+            String ders = kuyruk.dequeue();
+            sonuc[adet] = ders;
+            adet++;
+
+            GrafDugumu gezen = komsular[indeksBul(ders)];
+            while (gezen != null) {
+                int k = indeksBul(gezen.ders);
+                girisDerecesi[k]--;
+                if (girisDerecesi[k] == 0) {
+                    kuyruk.enqueue(gezen.ders);
+                }
+                gezen = gezen.sonraki;
+            }
+        }
+
+        // 4) Hepsi sıralanamadıysa döngü var
+        if (adet < dersSayisi) {
+            return null;
+        }
+        return sonuc;
     }
 }
