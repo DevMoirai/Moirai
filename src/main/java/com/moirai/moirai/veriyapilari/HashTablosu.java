@@ -134,14 +134,13 @@ public class HashTablosu<D> {
         tablo = yeniTablo;
     }
 
-    // BagliListe (Zelal) main'e girince yorumdan çıkar:
-    // public BagliListe<D> tumDegerler() {
-    //     BagliListe<D> liste = new BagliListe<>();
-    //     for (Dugum<D> kova : tablo) {
-    //         for (Dugum<D> gezen = kova; gezen != null; gezen = gezen.sonraki) {
-    //             liste.ekle(gezen.deger);
-    //         }
-    //     }
-    //     return liste;
-    // }
+     public BagliListe<D> tumDegerler() {
+         BagliListe<D> liste = new BagliListe<>();
+         for (Dugum<D> kova : tablo) {
+             for (Dugum<D> gezen = kova; gezen != null; gezen = gezen.sonraki) {
+                 liste.ekle(gezen.deger);
+             }
+         }
+         return liste;
+    }
 }

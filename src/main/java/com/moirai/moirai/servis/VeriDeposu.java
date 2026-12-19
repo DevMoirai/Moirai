@@ -1,8 +1,11 @@
 package com.moirai.moirai.servis;
 import com.moirai.moirai.model.Ders;
+import com.moirai.moirai.model.NotKaydi;
 import com.moirai.moirai.model.Ogrenci;
+import com.moirai.moirai.veriyapilari.BagliListe;
 import com.moirai.moirai.veriyapilari.Graf;
 import com.moirai.moirai.veriyapilari.HashTablosu;
+import com.moirai.moirai.veriyapilari.Yigin;
 import com.moirai.moirai.veriyapilari.kuyruk.Kuyruk;
 
 
@@ -18,6 +21,8 @@ public final class VeriDeposu {
     public final HashTablosu<Ders> dersler = new HashTablosu<>();
     public final Graf onKosulGrafi = new Graf(16);
     public final HashTablosu<Kuyruk<String>> beklemeListeleri=new HashTablosu<>();
+    public final BagliListe<NotKaydi> notlar=new BagliListe<>();
+    public final Yigin<NotIslemi> geriAlYigini=new Yigin<>();
 
     private boolean degisti=false;
 
