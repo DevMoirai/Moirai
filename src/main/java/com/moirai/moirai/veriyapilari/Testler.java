@@ -19,7 +19,6 @@ public class Testler {
 
     public static void main(String[] args) {
         yiginTesti();
-        kuyrukTesti();
         // Hash tablosu testleri: src/test/.../HashTablosuTest.java (JUnit)
         grafTesti();
         System.out.println(hata == 0 ? "\nTüm testler geçti." : "\nHatalı test sayısı: " + hata);
@@ -47,25 +46,7 @@ public class Testler {
         kontrol("bosMu", true, y.bosMu());
     }
 
-    private static void kuyrukTesti() {
-        System.out.println("--- Kuyruk ---");
-        Kuyruk<Integer> k = new Kuyruk<>();
-        k.ekle(1);
-        k.ekle(2);
-        k.ekle(3);
-        kontrol("ilk", 1, k.ilk());
-        kontrol("cikar", 1, k.cikar());
-        kontrol("cikar", 2, k.cikar());
-        kontrol("cikar", 3, k.cikar());
-        kontrol("boş kuyrukta cikar", null, k.cikar());
-        k.ekle(4);
-        kontrol("tek öğe çıkar", 4, k.cikar());
-        k.ekle(5);
-        k.ekle(6);
-        kontrol("boşaldıktan sonra cikar", 5, k.cikar());
-        kontrol("boşaldıktan sonra cikar", 6, k.cikar());
-        kontrol("bosMu", true, k.bosMu());
-    }
+
 
     private static void grafTesti() {
         System.out.println("--- Graf ---");

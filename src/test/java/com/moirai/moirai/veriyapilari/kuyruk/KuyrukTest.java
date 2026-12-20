@@ -126,4 +126,77 @@ class KuyrukTest {
             assertEquals(referans.isEmpty(), k.isEmpty());
         }
     }
+
+    @Test
+    void silBastakiElemani() {
+        Kuyruk<Integer> k = new Kuyruk<>();
+        k.enqueue(1);
+        k.enqueue(2);
+        k.enqueue(3);
+        assertTrue(k.sil(1));
+        assertEquals(2, k.size());
+        assertEquals(2, k.dequeue());
+        assertEquals(3, k.dequeue());
+    }
+
+    @Test
+    void silOrtadakiElemani() {
+        Kuyruk<Integer> k = new Kuyruk<>();
+        k.enqueue(1);
+        k.enqueue(2);
+        k.enqueue(3);
+        assertTrue(k.sil(2));
+        assertEquals(2, k.size());
+        assertEquals(1, k.dequeue());
+        assertEquals(3, k.dequeue());
+    }
+
+    @Test
+    void silSondakiElemaniSonuGuncellenir() {
+        Kuyruk<Integer> k = new Kuyruk<>();
+        k.enqueue(1);
+        k.enqueue(2);
+        k.enqueue(3);
+        assertTrue(k.sil(3));
+        k.enqueue(4);
+        assertEquals(3, k.size());
+        assertEquals(1, k.dequeue());
+        assertEquals(2, k.dequeue());
+        assertEquals(4, k.dequeue());
+    }
+
+    @Test
+    void silTekElemanliKuyruk() {
+        Kuyruk<Integer> k = new Kuyruk<>();
+        k.enqueue(1);
+        assertTrue(k.sil(1));
+        assertTrue(k.isEmpty());
+        k.enqueue(5);
+        assertEquals(5, k.dequeue());
+    }
+
+    @Test
+    void silOlmayanBosVeNull() {
+        Kuyruk<Integer> k = new Kuyruk<>();
+        assertFalse(k.sil(1));
+        k.enqueue(1);
+        assertFalse(k.sil(9));
+        assertFalse(k.sil(null));
+        assertEquals(1, k.size());
+    }
+
+    @Test
+    void listeleKuyruguBozmaz() {
+        Kuyruk<Integer> k = new Kuyruk<>();
+        k.enqueue(1);
+        k.enqueue(2);
+        k.enqueue(3);
+        var liste = k.listele();
+        assertEquals(3, liste.boyut());
+        assertEquals(1, liste.get(0));
+        assertEquals(2, liste.get(1));
+        assertEquals(3, liste.get(2));
+        assertEquals(3, k.size());
+        assertEquals(1, k.peek());
+    }
 }

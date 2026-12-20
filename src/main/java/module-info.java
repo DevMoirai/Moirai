@@ -11,6 +11,7 @@ module com.moirai.moirai {
 
     // JUnit testlerinin bu paketlere girebilmesi için
     opens com.moirai.moirai.veriyapilari;
+    opens com.moirai.moirai.veriyapilari.kuyruk;
     opens com.moirai.moirai.model;
     opens com.moirai.moirai.dosya;
     opens com.moirai.moirai.servis;
