@@ -6,6 +6,8 @@ public final class WebSayfalari {
     }
     public static void kaydet(){
         WebSunucusu.sayfaEkle("/","Ana Sayfa",new AnaSayfaWeb());
+        WebSunucusu.sayfaEkle("/ogrenci", "Öğrenci", new OgrenciWeb());
+        WebSunucusu.sayfaEkle("/rapor", "Rapor", new RaporWeb());
         WebSunucusu.sayfaEkle("/not","Notlar",new NotWeb());
 
     }

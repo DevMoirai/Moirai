@@ -1,5 +1,43 @@
-<?import javafx.scene.layout.VBox?>
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
-<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" styleClass="page" fx:controller="com.moirai.moirai.gui.RaporlarController">
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.moirai.moirai.gui.RaporlarController"
+      spacing="14" styleClass="page">
     <Label text="Raporlar" styleClass="page-title"/>
+
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <Tab text="En yüksek GNO">
+            <VBox spacing="12">
+                <padding><Insets top="12"/></padding>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Kaç öğrenci:"/>
+                    <Spinner fx:id="adetSecimi" min="1" max="100" initialValue="5" editable="true" prefWidth="110"/>
+                </HBox>
+                <TableView fx:id="enYuksekTablo" VBox.vgrow="ALWAYS"/>
+            </VBox>
+        </Tab>
+        <Tab text="Riskli öğrenciler">
+            <VBox spacing="12">
+                <padding><Insets top="12"/></padding>
+                <Label text="GNO'su 2.00'ın altında olanlar, en düşük üstte." styleClass="page-subtitle"/>
+                <TableView fx:id="riskliTablo" VBox.vgrow="ALWAYS"/>
+            </VBox>
+        </Tab>
+        <!-- KayitServisi.tumBekleyenler() gelince tablo eklenecek -->
+        <Tab text="Bekleme listesi">
+            <VBox>
+                <padding><Insets top="12"/></padding>
+                <Label text="Kayıt modülü eklenince bekleyen öğrenciler burada görünecek." styleClass="page-subtitle"/>
+            </VBox>
+        </Tab>
+    </TabPane>
 </VBox>
