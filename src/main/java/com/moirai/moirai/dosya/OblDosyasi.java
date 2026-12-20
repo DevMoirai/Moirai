@@ -54,7 +54,7 @@ public final class OblDosyasi {
                         }
                         case "DERS" -> {
                             Ders d = Ders.satirdanOku(s);
-                            VeriDeposu.al().dersler.ekle(d.getKod(),d);
+                            DersServisi.dosyadanEkle(d);
                         }
                         case "ONKOSUL" -> {
                             String[] p = s.split(";");
@@ -96,7 +96,9 @@ public final class OblDosyasi {
         }
 
         sb.append("\n[ONKOSUL]\n");
-        //maine eklenince buraya eklicez
+        for (String satir : DersServisi.onKosulSatirlari()) {
+            sb.append(satir).append('\n');
+        }
 
         sb.append("\n[SUBE]\n");
 
