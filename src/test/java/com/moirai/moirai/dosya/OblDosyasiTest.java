@@ -1,6 +1,7 @@
 package com.moirai.moirai.dosya;
 
 import com.moirai.moirai.servis.NotServisi;
+import com.moirai.moirai.servis.OgrenciServisi;
 import com.moirai.moirai.servis.VeriDeposu;
 import org.junit.jupiter.api.Test;
 
@@ -17,6 +18,7 @@ class OblDosyasiTest {
     void ornekVeriYuklenirVeMetneCevirCalistir(){
         OblDosyasi.yukle();
         assertEquals(20, VeriDeposu.al().ogrenciler.getBoyut());
+        assertEquals(20, OgrenciServisi.tumu().boyut());
         assertEquals(10, VeriDeposu.al().dersler.getBoyut());
         assertEquals(40, NotServisi.tumu().boyut());
 

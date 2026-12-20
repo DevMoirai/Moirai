@@ -50,7 +50,7 @@ public final class OblDosyasi {
                         //Ogrenci servisi ve ders servisi veri deposuna baglanınca dosyadan ekleye geri al!!
                         case "OGRENCI" -> {
                             Ogrenci o=Ogrenci.satirdanOku(s);
-                            VeriDeposu.al().ogrenciler.ekle(o.getNo(),o);
+                            OgrenciServisi.dosyadanEkle(o);
                         }
                         case "DERS" -> {
                             Ders d = Ders.satirdanOku(s);

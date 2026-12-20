@@ -2,6 +2,7 @@ package com.moirai.moirai.servis;
 import com.moirai.moirai.model.Ders;
 import com.moirai.moirai.model.NotKaydi;
 import com.moirai.moirai.model.Ogrenci;
+import com.moirai.moirai.veriyapilari.AVLAgaci;
 import com.moirai.moirai.veriyapilari.BagliListe;
 import com.moirai.moirai.veriyapilari.Graf;
 import com.moirai.moirai.veriyapilari.HashTablosu;
@@ -18,6 +19,7 @@ public final class VeriDeposu {
         return ORNEK;
     }
     public final HashTablosu<Ogrenci> ogrenciler=new HashTablosu<>();
+    public final AVLAgaci ogrenciAgaci = new AVLAgaci();
     public final HashTablosu<Ders> dersler = new HashTablosu<>();
     public final Graf onKosulGrafi = new Graf(16);
     public final HashTablosu<Kuyruk<String>> beklemeListeleri=new HashTablosu<>();
