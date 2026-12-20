@@ -1,5 +1,57 @@
-<?import javafx.scene.layout.VBox?>
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
-<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" styleClass="page" fx:controller="com.moirai.moirai.gui.OgrenciController">
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.moirai.moirai.gui.OgrenciController"
+      spacing="14" styleClass="page">
     <Label text="Öğrenci Yönetimi" styleClass="page-title"/>
+
+    <!-- Form kartı -->
+    <VBox spacing="12" styleClass="card">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="noAlani" promptText="Numara (7 hane)" prefWidth="140"/>
+            <TextField fx:id="adAlani" promptText="Ad" prefWidth="150"/>
+            <TextField fx:id="soyadAlani" promptText="Soyad" prefWidth="150"/>
+            <TextField fx:id="bolumAlani" promptText="Bölüm" prefWidth="160"/>
+            <ComboBox fx:id="sinifSecimi" promptText="Sınıf" prefWidth="110"/>
+        </HBox>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button text="Ekle" onAction="#ekle" styleClass="primary-button"/>
+            <Button text="Güncelle" onAction="#guncelle" styleClass="secondary-button"/>
+            <Button text="Sil" onAction="#sil" styleClass="danger-button"/>
+            <Button text="Temizle" onAction="#temizle" styleClass="secondary-button"/>
+        </HBox>
+    </VBox>
+
+    <!-- Arama ve sıralama -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="aramaAlani" promptText="Ara (ad, soyad veya numara)..." prefWidth="280"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="Sırala:"/>
+        <ComboBox fx:id="siralamaSecimi" prefWidth="130"/>
+    </HBox>
+
+    <!-- Sütun başlığından sıralama kapalı: sıralamayı kendi MergeSort'umuz yapıyor. -->
+    <TableView fx:id="tablo" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="noSutunu" text="No" prefWidth="100" sortable="false"/>
+            <TableColumn fx:id="adSutunu" text="Ad" prefWidth="150" sortable="false"/>
+            <TableColumn fx:id="soyadSutunu" text="Soyad" prefWidth="150" sortable="false"/>
+            <TableColumn fx:id="bolumSutunu" text="Bölüm" prefWidth="180" sortable="false"/>
+            <TableColumn fx:id="sinifSutunu" text="Sınıf" prefWidth="80" sortable="false"/>
+            <TableColumn fx:id="gnoSutunu" text="GNO" prefWidth="80" sortable="false"/>
+        </columns>
+        <placeholder>
+            <Label text="Öğrenci bulunamadı." styleClass="page-subtitle"/>
+        </placeholder>
+    </TableView>
 </VBox>

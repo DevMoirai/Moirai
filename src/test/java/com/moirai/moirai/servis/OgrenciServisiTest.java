@@ -99,6 +99,7 @@ class OgrenciServisiTest {
         assertEquals("123", numaralar(OgrenciServisi.sirala("AD"))); // Çağla, Deniz, Zeynep
         assertEquals("231", numaralar(OgrenciServisi.sirala("GNO")));
         assertThrows(IslemHatasi.class, () -> OgrenciServisi.sirala("BOY"));
+        assertEquals("21", numaralar(OgrenciServisi.sirala(OgrenciServisi.ara("ı"), "GNO")));
     }
 
     @Test
