@@ -28,15 +28,15 @@ public final class OgrenciServisi {
         d.degistiIsaretle();
     }
 
-    /** Öğrenciyi hash tablosundan ve AVL ağacından siler. */
+    /** Öğrenciyi ve notlarını siler. */
     public static void sil(String no) {
         VeriDeposu d = VeriDeposu.al();
         if (!d.ogrenciler.varMi(no)) {
             throw new IslemHatasi("Öğrenci bulunamadı: " + no);
         }
-        // TODO: KayitServisi (Üye 3) ve NotServisi (Üye 4) main'e gelince aç:
+        // TODO: KayitServisi (Üye 3) main'e gelince aç:
         // KayitServisi.ogrenciKayitlariniSil(no);
-        // NotServisi.ogrenciNotlariniSil(no);
+        NotServisi.ogrenciNotlariniSil(no);
         d.ogrenciler.sil(no);
         d.ogrenciAgaci.sil(no);
         d.degistiIsaretle();

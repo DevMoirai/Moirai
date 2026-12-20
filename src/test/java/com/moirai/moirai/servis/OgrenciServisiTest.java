@@ -2,19 +2,26 @@ package com.moirai.moirai.servis;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.moirai.moirai.model.NotKaydi;
 import com.moirai.moirai.model.Ogrenci;
 import com.moirai.moirai.veriyapilari.BagliListe;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 class OgrenciServisiTest {
 
-    /** Depo tek nesne olduğu için her testten önce boşaltılır, üç öğrenciyle başlanır. */
-    @BeforeEach
-    void hazirla() {
-        for (Ogrenci o : OgrenciServisi.tumu()) {
+    /** Depo bütün testlerde ortak olduğu için her testten önce ve sonra boşaltılır. */
+    @AfterEach
+    void bosalt() {
+        for (Ogrenci o : VeriDeposu.al().ogrenciler.tumDegerler()) {
             OgrenciServisi.sil(o.getNo());
         }
+    }
+
+    @BeforeEach
+    void hazirla() {
+        bosalt();
         OgrenciServisi.ekle(ogrenci("2026003", "Zeynep", "Ak", 2.50));
         OgrenciServisi.ekle(ogrenci("2026001", "Çağla", "Irmak", 1.80));
         OgrenciServisi.ekle(ogrenci("2026002", "Deniz", "Işık", 3.70));
@@ -56,8 +63,10 @@ class OgrenciServisiTest {
     }
 
     @Test
-    void silHerIkiYapidanSiler() {
+    void silHerIkiYapidanVeNotlardanSiler() {
+        NotServisi.dosyadanEkle(new NotKaydi("2026002", "BM201", 80, "2026-GUZ"));
         OgrenciServisi.sil("2026002");
+        assertTrue(NotServisi.ogrencininNotlari("2026002").bosMu());
         assertNull(OgrenciServisi.bul("2026002"));
         assertEquals("13", numaralar(OgrenciServisi.tumu()));
         assertThrows(IslemHatasi.class, () -> OgrenciServisi.sil("2026002"));

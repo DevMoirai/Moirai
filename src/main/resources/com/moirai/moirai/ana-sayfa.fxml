@@ -28,8 +28,8 @@
         <HBox spacing="12">
             <VBox spacing="2" styleClass="card" HBox.hgrow="ALWAYS" prefWidth="0" minWidth="150" maxWidth="-Infinity">
                 <Label text="Kayıtlı Öğrenci" styleClass="stat-label"/>
-                <Label text="7" styleClass="state-value"/>
-                <Hyperlink text="Öğrencileri Yönet →" styleClass="start-link"/>
+                <Label text="7" styleClass="stat-value"/>
+                <Hyperlink text="Öğrencileri Yönet →" styleClass="stat-link"/>
             </VBox>
             <VBox spacing="2" styleClass="card" HBox.hgrow="ALWAYS" prefWidth="0" minWidth="150" maxWidth="-Infinity">
                 <Label text="Tanımlı ders" styleClass="stat-label"/>

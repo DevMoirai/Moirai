@@ -1,5 +1,46 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.control.Label?>
-<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" styleClass="page" fx:controller="com.moirai.moirai.gui.NotController">
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.moirai.moirai.gui.NotController" spacing="14" styleClass="page">
     <Label text="Not Yönetimi" styleClass="page-title"/>
+
+    <!-- Form Kartı-->
+    <VBox spacing="12" styleClass="card">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="ogrNoAlani" promptText="Öğrenci No (ör. 2026001)" prefWidth="170"/>
+            <ComboBox fx:id="dersSecimi" promptText="Ders Seçin" prefWidth="200"/>
+            <TextField fx:id="puanAlani" promptText="Puan(0-100)" prefWidth="110"/>
+            <TextField fx:id="donemAlani" promptText="Dönem(2026-GUZ)" prefWidth="140"/>
+        </HBox>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button text="Not Gir" onAction="#notGir" styleClass="primary-button"/>
+            <Button text="Düzelt" onAction="#notDuzelt" styleClass="secondary-button"/>
+            <Button text="Sil" onAction="#notSil" styleClass="danger-button"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="geriAlButonu" text="Geri al(0)" onAction="#geriAl" styleClass="primary-button"/>
+        </HBox>
+    </VBox>
+
+    <!-- Filtre ve Sıralama -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="filtreAlani" promptText="Ara (öğrenci no veya ders kodu)..." prefWidth="260"/>
+        <ComboBox fx:id="siralaSecimi" promptText="Sırala" prefWidth="150"/>
+    </HBox>
+
+    <!-- Tablo -->
+    <TableView fx:id="notTablosu" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="ogrSutunu" text="Öğrenci" prefWidth="140"/>
+            <TableColumn fx:id="dersSutunu" text="Ders" prefWidth="120"/>
+            <TableColumn fx:id="puanSutunu" text="Puan" prefWidth="90"/>
+            <TableColumn fx:id="harfSutunu" text="Harf" prefWidth="90"/>
+            <TableColumn fx:id="donemSutunu" text="Dönem" prefWidth="140"/>
+        </columns>
+    </TableView>
 </VBox>
