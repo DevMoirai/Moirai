@@ -8,6 +8,7 @@ import com.moirai.moirai.veriyapilari.MergeSort;
 import com.moirai.moirai.veriyapilari.Trie;
 import com.moirai.moirai.veriyapilari.kuyruk.Kuyruk;
 import java.util.Comparator;
+import java.util.Locale;
 
 /**
  * Ders işlemleri. Veriler VeriDeposu'nda: dersler (HashTablosu) ve onKosulGrafi (Graf).
@@ -49,6 +50,7 @@ public final class DersServisi {
 
     /** Dersi ve bütün ön koşul ilişkilerini siler. */
     public static void sil(String kod) {
+        kod = kodDuzelt(kod);
         if (!kayitli(kod)) {
             throw new IslemHatasi("Ders bulunamadı: " + kod);
         }
@@ -76,6 +78,9 @@ public final class DersServisi {
         if (d == null || bosMu(d.getKod()) || bosMu(d.getAd())) {
             throw new IslemHatasi("Ders kodu ve adı boş olamaz.");
         }
+        if (d.getKod().contains(";") || d.getAd().contains(";")) {
+            throw new IslemHatasi("Ders kodu ve adında ';' karakteri kullanılamaz.");
+        }
         if (d.getKredi() < 1 || d.getKredi() > 15) {
             throw new IslemHatasi("Kredi 1 ile 15 arasında olmalı.");
         }
@@ -86,7 +91,12 @@ public final class DersServisi {
 
     /** Kod null olsa bile güvenli "ders kayıtlı mı?" kontrolü. */
     private static boolean kayitli(String kod) {
-        return kod != null && dersler().varMi(kod);
+        return kod != null && dersler().varMi(kodDuzelt(kod));
+    }
+
+    /** Kodu ekrandan/dosyadan nasıl gelirse gelsin tek biçime getirir: boşluksuz, büyük harf. */
+    private static String kodDuzelt(String kod) {
+        return kod == null ? null : kod.trim().toUpperCase(Locale.ROOT);
     }
 
     private static boolean bosMu(String s) {
@@ -100,7 +110,7 @@ public final class DersServisi {
         if (kod == null) {
             return null;
         }
-        return dersler().bul(kod);
+        return dersler().bul(kodDuzelt(kod));
     }
 
     /** Bütün dersler, koda göre sıralı. O(n log n) */
@@ -168,6 +178,8 @@ public final class DersServisi {
 
     /** onKosul → ders ilişkisi ekler. Döngü oluşturacaksa reddeder (DFS). */
     public static void onKosulEkle(String onKosul, String ders) {
+        onKosul = kodDuzelt(onKosul);
+        ders = kodDuzelt(ders);
         if (!kayitli(onKosul) || !kayitli(ders)) {
             throw new IslemHatasi("İki ders de kayıtlı olmalı.");
         }
@@ -182,6 +194,8 @@ public final class DersServisi {
 
     /** onKosul → ders ilişkisini kaldırır. */
     public static void onKosulKaldir(String onKosul, String ders) {
+        onKosul = kodDuzelt(onKosul);
+        ders = kodDuzelt(ders);
         if (!graf().kenarSil(onKosul, ders)) {
             throw new IslemHatasi("Böyle bir ön koşul yok.");
         }
@@ -190,7 +204,7 @@ public final class DersServisi {
 
     /** Dersin doğrudan ön koşullarının kodları. Ders yoksa boş dizi. O(V + E) */
     public static String[] onKosullariGetir(String dersKod) {
-        return graf().onKosullariGetir(dersKod);
+        return graf().onKosullariGetir(kodDuzelt(dersKod));
     }
 
     /** Dersin bütün ön koşulları: doğrudan + dolaylı (zincirin tamamı). Ters yönde DFS, O(V + E). */
