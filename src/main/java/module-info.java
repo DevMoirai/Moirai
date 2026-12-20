@@ -2,6 +2,7 @@ module com.moirai.moirai {
     requires javafx.controls;
     requires javafx.fxml;
     requires jdk.httpserver;
+    requires java.sql;
 
 
     opens com.moirai.moirai to javafx.fxml;
@@ -11,4 +12,6 @@ module com.moirai.moirai {
     // JUnit testlerinin bu paketlere girebilmesi için
     opens com.moirai.moirai.veriyapilari;
     opens com.moirai.moirai.model;
+    opens com.moirai.moirai.dosya;
+    opens com.moirai.moirai.servis;
 }
