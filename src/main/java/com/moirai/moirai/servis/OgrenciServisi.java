@@ -82,6 +82,11 @@ public final class OgrenciServisi {
 
     /** Ölçüt: "NO", "AD" veya "GNO" (büyükten küçüğe). */
     public static BagliListe<Ogrenci> sirala(String olcut) {
+        return sirala(tumu(), olcut);
+    }
+
+    /** Verilen listeyi (ör. arama sonucunu) ölçüte göre sıralar. */
+    public static BagliListe<Ogrenci> sirala(BagliListe<Ogrenci> liste, String olcut) {
         Comparator<Ogrenci> k;
         switch (olcut) {
             case "NO":
@@ -97,7 +102,7 @@ public final class OgrenciServisi {
             default:
                 throw new IslemHatasi("Bilinmeyen sıralama ölçütü: " + olcut);
         }
-        return MergeSort.sirala(tumu(), k);
+        return MergeSort.sirala(liste, k);
     }
 
     /** GNO'su en yüksek n öğrenci; n'den az öğrenci varsa hepsi. O(N + n log N), N: öğrenci sayısı */
