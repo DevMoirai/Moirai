@@ -193,6 +193,11 @@ public final class DersServisi {
         return graf().onKosullariGetir(dersKod);
     }
 
+    /** Dersin bütün ön koşulları: doğrudan + dolaylı (zincirin tamamı). Ters yönde DFS, O(V + E). */
+    public static String[] tumOnKosullariGetir(String dersKod) {
+        return graf().tumOnKosulZinciri(dersKod);
+    }
+
     /** Kaydetme için "ders;onKosul" satırları (dikkat: dosyada ders önce). */
     public static BagliListe<String> onKosulSatirlari() {
         BagliListe<String> satirlar = new BagliListe<>();
