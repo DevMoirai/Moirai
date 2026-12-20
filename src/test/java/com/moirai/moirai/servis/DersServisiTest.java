@@ -227,4 +227,19 @@ class DersServisiTest {
         }
         assertTrue(bulundu, "BM101 → BM102 kenarı \"BM102;BM101\" olarak yazılmalı");
     }
+
+    // ---- Düzeltme: kod büyük harf, ';' reddi ----
+
+    @Test
+    void kucukHarfliKodAyniDersSayilir() {
+        DersServisi.ekle(yeni("BM201", "Veri Yapilari", 5, 3));
+        assertThrows(IslemHatasi.class, () -> DersServisi.ekle(yeni("bm201", "Baska", 5, 3)));
+        assertEquals("BM201", DersServisi.bul("bm201").getKod());
+    }
+
+    @Test
+    void noktaliVirgulReddedilir() {
+        assertThrows(IslemHatasi.class, () -> DersServisi.ekle(yeni("BM9;1", "Ad", 3, 1)));
+        assertThrows(IslemHatasi.class, () -> DersServisi.ekle(yeni("BM901", "Veri;Yapilari", 3, 1)));
+    }
 }

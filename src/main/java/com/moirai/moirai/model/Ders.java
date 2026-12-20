@@ -1,4 +1,5 @@
 package com.moirai.moirai.model;
+import java.util.Locale;
 
 /** Bir dersi temsil eder. Dosyadaki satır biçimi: kod;ad;kredi;yariyil */
 public class Ders {
@@ -8,7 +9,8 @@ public class Ders {
     private int yariyil;
 
     public Ders(String kod, String ad, int kredi, int yariyil) {
-        this.kod = kod;
+        // Kod her zaman büyük harf: "bm201" ile "BM201" aynı ders olsun
+        this.kod = kod == null ? null : kod.trim().toUpperCase(Locale.ROOT);
         this.ad = ad;
         this.kredi = kredi;
         this.yariyil = yariyil;
