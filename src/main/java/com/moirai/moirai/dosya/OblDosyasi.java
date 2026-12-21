@@ -105,9 +105,14 @@ public final class OblDosyasi {
         }
 
         sb.append("\n[SUBE]\n");
-
+        for (Sube s : SubeServisi.tumu()) {
+            sb.append(s.satiraCevir()).append('\n');
+        }
 
         sb.append("\n[KAYIT]\n");
+        for (Kayit k : KayitServisi.tumu()) {
+            sb.append(k.satiraCevir()).append('\n');
+        }
 
         sb.append("\n[NOT]\n");
         for (NotKaydi n:NotServisi.tumu()){
