@@ -209,7 +209,7 @@ public final class DersServisi {
 
     /** Dersin bütün ön koşulları: doğrudan + dolaylı (zincirin tamamı). Ters yönde DFS, O(V + E). */
     public static String[] tumOnKosullariGetir(String dersKod) {
-        return graf().tumOnKosulZinciri(dersKod);
+        return graf().tumOnKosulZinciri(kodDuzelt(dersKod));
     }
 
     /** Kaydetme için "ders;onKosul" satırları (dikkat: dosyada ders önce). */
@@ -236,7 +236,7 @@ public final class DersServisi {
 
     /** Dosyadan okunan ön koşulu kontrol yapmadan ekler. onKosul → ders */
     public static void dosyadanOnKosulEkle(String onKosul, String ders) {
-        graf().kenarEkle(onKosul, ders);
+        graf().kenarEkle(kodDuzelt(onKosul), kodDuzelt(ders));
     }
 
     // ---------------- Dönem planı ----------------
