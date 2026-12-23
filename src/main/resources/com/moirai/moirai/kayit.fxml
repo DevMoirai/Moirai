@@ -15,12 +15,12 @@
         <TextField fx:id="ogrNoAlani" promptText="Öğrenci no" prefWidth="130"/>
         <ComboBox fx:id="subeSecimi" promptText="Şube" prefWidth="150"/>
         <TextField fx:id="donemAlani" text="2026-GUZ" prefWidth="110"/>
-        <Button text="Kaydet" onAction="#kaydet"/>
+        <Button text="Kaydet" onAction="#kaydet" styleClass="primary-button"/>
     </HBox>
 
     <HBox spacing="8">
-        <Button text="Kaydı sil" onAction="#kayitSil"/>
-        <Button text="Şube değiştir" onAction="#subeDegistir"/>
+        <Button text="Kaydı sil" onAction="#kayitSil" styleClass="danger-button"/>
+        <Button text="Şube değiştir" onAction="#subeDegistir" styleClass="secondary-button"/>
     </HBox>
 
     <HBox spacing="12" VBox.vgrow="ALWAYS">
