@@ -165,23 +165,23 @@ public final class NotServisi {
     }
 
     private static void puanKontrol(int puan){
-        if (puan<0 || puan>100){
+        if (puan<Kurallar.PUAN_EN_AZ || puan>Kurallar.PUAN_EN_COK){
             throw new IslemHatasi("Puan 0 ile 100 arasında olmalıdır.");
         }
     }
 
     public static void notGir(String ogrNo,String dersKod,int puan,String donem){
+        ogrNo = ogrNo == null ? "" : ogrNo.trim();
         if (VeriDeposu.al().ogrenciler.bul(ogrNo)==null){
             throw new IslemHatasi("Ogrenci Bulunamadı: " +ogrNo);
         }
-        if (VeriDeposu.al().dersler.bul(dersKod)==null){
+        Ders ders = DersServisi.bul(dersKod); // "bm201" de bulunur
+        if (ders==null){
             throw new IslemHatasi("Ders Bulunamadı: " +dersKod);
         }
+        dersKod = ders.getKod();
         puanKontrol(puan);
-        if (donem==null || donem.trim().isEmpty()){
-            throw new IslemHatasi("Dönem boş olamaz.");
-        }
-        String temizDonem=donem.trim();
+        String temizDonem=Kurallar.donem(donem); // 2026-GUZ biçimi, yıl 2020-2030
         if (kayitbul(ogrNo, dersKod, temizDonem) != null){
             throw new IslemHatasi("Bu öğrencinin bu ders ve dönemde zaten notu var.");
         }

@@ -60,6 +60,9 @@ public class KayitServisi {
 
     private static Kayit kaydetIc(String ogrNo, String subeKod, String donem, String yokSayilanSube) {
         VeriDeposu d = VeriDeposu.al();
+        ogrNo = ogrNo == null ? "" : ogrNo.trim();
+        subeKod = Kurallar.kod(subeKod);
+        donem = Kurallar.donem(donem); // 2026-GUZ / 2026-BAHAR / 2026-YAZ, yıl 2020-2030
 
         // 1) öğrenci ve şube var mı
         if (OgrenciServisi.bul(ogrNo) == null) {
@@ -82,6 +85,11 @@ public class KayitServisi {
             if (ks != null && ks.getDersKod().equals(sube.getDersKod())) {
                 throw new IslemHatasi(sube.getDersKod() + " dersine bu dönem zaten kayıtlı veya bekleme listesinde.");
             }
+        }
+
+        // 2b) geçtiği dersi tekrar alamaz
+        if (NotServisi.dersiGectiMi(ogrNo, sube.getDersKod())) {
+            throw new IslemHatasi(ogrNo + " numaralı öğrenci " + sube.getDersKod() + " dersini zaten geçmiş.");
         }
 
         // 3) ön koşul
@@ -120,6 +128,10 @@ public class KayitServisi {
 
     public static void sil(String ogrNo, String subeKod, String donem) {
         VeriDeposu d = VeriDeposu.al();
+        subeKod = Kurallar.kod(subeKod);
+        if (ogrNo == null || subeKod == null || donem == null) {
+            throw new IslemHatasi("Böyle bir kayıt yok.");
+        }
         Kayit k = null;
         for (Kayit x : d.kayitlar) {
             if (x.getOgrNo().equals(ogrNo) && x.getSubeKod().equals(subeKod) && x.getDonem().equals(donem)) {
@@ -175,6 +187,17 @@ public class KayitServisi {
     public static void subeDegistir(String ogrNo, String eskiSube, String yeniSube, String donem) {
         if (kayitBul(ogrNo, eskiSube, donem) == null) {
             throw new IslemHatasi("Eski şubede kayıt bulunamadı.");
+        }
+        Sube eski = SubeServisi.bul(eskiSube);
+        Sube yeni = SubeServisi.bul(yeniSube);
+        if (yeni == null) {
+            throw new IslemHatasi("Böyle bir şube yok: " + yeniSube);
+        }
+        if (yeni.getSubeKod().equals(eski.getSubeKod())) {
+            throw new IslemHatasi("Öğrenci zaten bu şubede.");
+        }
+        if (!yeni.getDersKod().equals(eski.getDersKod())) {
+            throw new IslemHatasi("Sadece aynı dersin başka şubesine geçilebilir.");
         }
         kaydetIc(ogrNo, yeniSube, donem, eskiSube);
         sil(ogrNo, eskiSube, donem);
