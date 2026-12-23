@@ -12,7 +12,7 @@ Moirai OBS, bir bölümün öğrenci işleri personeli için geliştirilmiş bas
 - not ve GNO hesaplar, son not işlemini geri alabilir,
 - en yüksek GNO'lu öğrenciler ve riskli öğrenciler gibi raporlar üretir.
 
-Tüm veriler projeye özel `.obl` uzantılı tek bir metin dosyasında saklanır. Program açılırken bu dosya okunup veri yapılarına yüklenir. Yeni kayıt hem dosyaya yazılır hem de veri yapısına eklenir.
+Tüm veriler projeye özel `.obl` uzantılı tek bir metin dosyasında (`veriler/veriler.obl`) saklanır. Program açılırken bu dosya okunup veri yapılarına yüklenir. Değişiklikler veri yapısında yapılır; dosya Ctrl+S ile, değişiklik varsa 60 saniyede bir otomatik olarak ve çıkışta sorularak baştan yazılır.
 
 ## Ekip
 
@@ -25,7 +25,7 @@ Tüm veriler projeye özel `.obl` uzantılı tek bir metin dosyasında saklanır
 
 ## Teknoloji
 
-- Dil: Java ([JDK sürümü])
+- Dil: Java 17
 - Arayüz: JavaFX (FXML, Scene Builder)
 - Derleme: Maven
 - Veri saklama: `.obl` uzantılı metin dosyası (veritabanı kullanılmaz)
@@ -58,10 +58,10 @@ Kapsam dışı: giriş sistemi ve yetkilendirme, harç ve ücret, yoklama, trans
 | Not girişini geri alma | Yığın (stack) | Son yapılan işlem ilk geri alınır (LIFO). Yığının tepesi tam olarak "en son işlem"dir. |
 | En yüksek GNO'lu ilk N öğrenci, riskli öğrenciler | Öncelik kuyruğu (heap) | Tüm öğrenciyi sıralamak yerine heap'ten sadece N öğeyi çekeriz. Heap kurmak O(n), her çıkarma O(log n) sürer. |
 | Ders adı yazarken öneri | Trie | Önek arama süresi, ders sayısına değil yazılan önekin uzunluğuna bağlıdır (O(m)). Tüm ders listesini her tuşta taramaktan hızlıdır. |
-| Listeleri ada, GNO'ya, krediye göre sıralama | Merge sort (kendimiz yazacağız) | O(n log n) çalışır ve kararlıdır (eşit elemanların sırası bozulmaz), bu da çok ölçütlü sıralamada işe yarar. |
+| Listeleri ada, GNO'ya, krediye göre sıralama | Merge sort (kendi yazdığımız) | O(n log n) çalışır ve kararlıdır (eşit elemanların sırası bozulmaz), bu da çok ölçütlü sıralamada işe yarar. |
 | Saat çakışma kontrolü | Zaman aralığı karşılaştırması | Aynı günde A aralığı B aralığıyla çakışır, yani `baslangicA < bitisB` ve `baslangicB < bitisA` ise. Ayrı bir veri yapısı gerektirmez. |
 
-## Temel sınıf ve düğüm yapısı (taslak)
+## Temel sınıf ve düğüm yapısı
 
 ```mermaid
 classDiagram
@@ -93,7 +93,7 @@ classDiagram
         -String donem
         -String durum
     }
-    class Not {
+    class NotKaydi {
         -String ogrNo
         -String dersKod
         -int puan
@@ -129,9 +129,9 @@ classDiagram
     class Graf {
         -KomsuDugumu[] komsulukListesi
         +dersEkle(kod)
-        +kenarEkle(ders, onKosul)
-        +kenarSil(ders, onKosul)
-        +donguVarMi(ders, onKosul)
+        +kenarEkle(onKosul, ders)
+        +kenarSil(onKosul, ders)
+        +donguOlusturur(onKosul, ders)
         +topolojikSirala()
     }
     class KuyrukDugumu {
@@ -141,10 +141,11 @@ classDiagram
     class Kuyruk {
         -KuyrukDugumu bas
         -KuyrukDugumu son
-        +ekle(veri)
-        +cikar()
-        +ilk()
-        +bosMu()
+        +enqueue(veri)
+        +dequeue()
+        +peek()
+        +sil(veri)
+        +listele()
     }
     class Yigin {
         -KuyrukDugumu tepe
@@ -174,8 +175,8 @@ classDiagram
     Graf ..> Ders : ön koşul ilişkisi
     Kayit ..> Sube
     Kayit ..> Ogrenci
-    Not ..> Ogrenci
-    Not ..> Ders
+    NotKaydi ..> Ogrenci
+    NotKaydi ..> Ders
 ```
 
 Servis sınıfları (`OgrenciServisi`, `DersServisi`, `SubeServisi`, `KayitServisi`, `NotServisi`) arayüz ile veri yapıları arasındaki katmandır. Arayüz sadece servisleri çağırır, veri yapılarını doğrudan kullanmaz.
@@ -192,14 +193,15 @@ Moirai/
 └── src/
     ├── main/
     │   ├── java/com/moirai/moirai/
-    │   │   ├── model/        Ogrenci, Ders, Sube, Kayit, Not
-    │   │   ├── ds/           kendi yazdığımız veri yapıları
-    │   │   ├── service/      iş kuralları
-    │   │   ├── io/           .obl okuma ve yazma
+    │   │   ├── model/        Ogrenci, Ders, Sube, Kayit, NotKaydi
+    │   │   ├── veriyapilari/ kendi yazdığımız veri yapıları (kuyruk/ alt paketi dahil)
+    │   │   ├── servis/       iş kuralları, Kurallar (giriş sınırları), VeriDeposu
+    │   │   ├── dosya/        OblDosyasi: .obl okuma ve yazma
     │   │   ├── gui/          JavaFX controller sınıfları
+    │   │   ├── web/          localhost:8080 web arayüzü
     │   │   └── MoiraiApp.java
-    │   └── resources/com/moirai/moirai/   FXML dosyaları ve stil.css
-    └── test/java/com/moirai/moirai/       veri yapısı testleri
+    │   └── resources/com/moirai/moirai/   FXML dosyaları, moirai.css, sidebar.css
+    └── test/java/com/moirai/moirai/       JUnit 5 testleri
 ```
 
 ## `.obl` dosya biçimi
@@ -225,27 +227,65 @@ BM201-1;BM201;40;SALI;10:00;12:00
 
 | Üye | Sorumluluk | Veri yapıları | Arayüz sayfaları |
 |---|---|---|---|
-| 1 | Öğrenci modülü | Hash tablosu, AVL ağacı, merge sort | Ana Sayfa, Öğrenci Yönetimi |
-| 2 | Ders ve ön koşul modülü | Yönlü graf, topolojik sıralama, Trie | Ders Yönetimi, Ön Koşul ve Dönem Planı |
-| 3 | Şube ve ders kaydı | Kuyruk, saat çakışma kontrolü | Şube ve Kontenjan, Ders Kayıtları |
-| 4 | Not, dosya işlemleri, ana çatı | Yığın, heap, `.obl` okuma/yazma | Ana pencere ve menü, Not Yönetimi, Raporlar, stil.css |
+| 1 | Öğrenci modülü, raporlar | Hash tablosu, AVL ağacı, merge sort, öncelik kuyruğu (heap) | Ana Sayfa, Öğrenci Yönetimi, Raporlar; web: `/ogrenci`, `/rapor` |
+| 2 | Ders ve ön koşul modülü | Yönlü graf, topolojik sıralama (Kahn), Trie | Ders Yönetimi, Ön Koşul ve Dönem Planı; web: `/dersler`, `/plan` |
+| 3 | Şube ve ders kaydı | Kuyruk, saat çakışma kontrolü | Şube ve Kontenjan, Ders Kayıtları; web: `/subeler`, `/kayit` |
+| 4 | Not, dosya işlemleri, ana çatı | Bağlı liste, yığın, `.obl` okuma/yazma | Ana pencere ve menü, Not Yönetimi, stil dosyaları; web sunucusu ve `/not` |
 
-Görevler GitHub Issues üzerinde de takip edilir.
+Her özellik `main`'den açılan ayrı bir dalda geliştirildi ve pull request ile birleştirildi.
+
+## Giriş kısıtlamaları
+
+Mantıksız veri kaydedilmez. Sınırların hepsi `servis/Kurallar.java` içinde tek yerde durur; kural bozulursa servis `IslemHatasi` fırlatır, mesaj ekranda uyarı olarak, webde kırmızı kutuda gösterilir.
+
+| Alan | Kural |
+|---|---|
+| Öğrenci numarası | 7 rakam, aynı numara ikinci kez eklenemez |
+| Ad, soyad | 2-30 karakter, sadece harf (boşluk, kesme ve tire olabilir) |
+| Bölüm | 2-50 karakter, sadece harf |
+| Sınıf | 1-4 |
+| Ders kodu | 2-4 harf + 3 rakam (BM201), büyük/küçük harf fark etmez |
+| Ders adı | 3-60 karakter |
+| Kredi / yarıyıl | Kredi 1-10, yarıyıl 1-8 |
+| Ön koşul | Döngü oluşturan ön koşul eklenemez |
+| Şube kodu | Ders kodu + tire + şube no (BM201-1), dersin koduyla başlamalı |
+| Kontenjan | 1-200, kayıtlı öğrenci sayısının altına indirilemez |
+| Ders saati | Pazartesi-Cuma, 08:00-22:00 arası, süre 30 dakika - 4 saat |
+| Dönem | `2026-GUZ`, `2026-BAHAR` ya da `2026-YAZ`; yıl 2020-2030 |
+| Ders kaydı | Ön koşul geçilmiş olmalı, dönem kredisi en çok 30, saat çakışmamalı, geçilen ders tekrar alınamaz, aynı derse ikinci kayıt yok |
+| Şube değiştirme | Sadece aynı dersin başka şubesine |
+| Not | Puan 0-100 tam sayı; aynı ders ve dönem için ikinci not girilemez |
+| Silme | Şubesi olan ders, kaydı olan şube silinemez; öğrenci silinince ders kayıtları ve notları da silinir, boşalan yere bekleyen öğrenci yerleşir |
+| Tüm metinler | `;` içeremez (dosyada alan ayırıcı) |
+
+Sistemde kullanıcı girişi olmadığı için şifre kuralı yoktur (kapsam dışı).
+
+## Web arayüzü
+
+Uygulama açıkken `http://localhost:8080` adresinde küçük bir web arayüzü de çalışır.
+
+| Adres | İçerik |
+|---|---|
+| `/` | Ana sayfa |
+| `/ogrenci` | Numarayla öğrenci bilgisi, notları ve GNO'su |
+| `/rapor` | GNO'su en yüksek 10 öğrenci |
+| `/dersler` | Ders listesi, önekle arama (Trie) |
+| `/plan` | Kredi sınırlı dönem planı |
+| `/subeler` | Şube doluluk tablosu |
+| `/kayit` | Ders kaydı formu ve bekleme sırası sorgusu |
+| `/not` | Not girişi ve not listesi |
 
 ## Kurulum ve çalıştırma
 
-1. JDK ([JDK sürümü]) ve Maven kurulu olmalıdır.
-2. Depoyu klonlayın: `git clone [depo bağlantısı]`
-3. IntelliJ IDEA ile `pom.xml` dosyasını proje olarak açın, Maven bağımlılıklarının inmesini bekleyin.
-4. `MoiraiApp` sınıfını çalıştırın.
+1. JDK 17 kurulu olmalıdır. Maven ayrıca gerekmez, depodaki `mvnw` onu indirir.
+2. Depoyu klonlayın: `git clone https://github.com/DevMoirai/Moirai.git`
+3. Uygulamayı başlatın: Windows'ta `mvnw.cmd javafx:run`, macOS/Linux'ta `./mvnw javafx:run`. IntelliJ IDEA ile `pom.xml` açılıp `Launcher` sınıfı da çalıştırılabilir.
+4. Testleri çalıştırın: `mvnw.cmd test` (JUnit 5, 121 test).
 
-## Yol haritası
+## Testler
 
-1. Arayüz iskeleti: ana pencere, menü ve sayfalar
-2. Veri dosyası: `.obl` formatı, okuma ve yazma
-3. Veri yapıları ve iş kuralları: yapıların yazılması, arayüze bağlanması, ön koşul ve çakışma kontrolleri
-4. Test, hata ayıklama ve teslim
+Her veri yapısının (hash tablosu, AVL, merge sort, heap, graf, Trie, kuyruk, yığın) kendi JUnit testi vardır; hazır Java koleksiyonları sadece testlerde "doğru cevap" olarak kullanılır. Servis testleri iş kurallarını, `KurallarTest` giriş sınırlarını, `OrnekVeriTest` örnek `veriler.obl` dosyasının kurallara uyduğunu kontrol eder.
 
 ## Yapay zekâ kullanımı
 
-[Ekip olarak gerçekte kullandığınız yardımı buraya yazın. Örnek: Proje fikri, arayüz tasarımı (mockup), README taslağı ve kavramların anlaşılması için yapay zekâdan destek alındı. Kaynak koda yapay zekâdan kod kopyalanmadı, tüm kod ekip üyeleri tarafından yazıldı.]
+Ekip olarak yapay zekâ asistanlarını şu işlerde kullandık: görev planının ve ortak sözleşmenin hazırlanması, veri yapılarının ve algoritmaların açıklanması, kod yazımı ve gözden geçirme, hata ayıklama, JUnit testlerinin yazılması, giriş kısıtlamalarının belirlenmesi ve bu README'nin düzenlenmesi. Yapay zekâdan gelen kodu ekip üyeleri okuyup testlerle doğruladı; her üye kendi modülündeki veri yapısını ve karmaşıklığını anlatabilecek şekilde çalıştı.
