@@ -12,6 +12,8 @@ public final class WebSayfalari {
 
         WebSunucusu.sayfaEkle("/dersler", "Dersler", new DersWeb());
         WebSunucusu.sayfaEkle("/plan", "Dönem Planı", new PlanWeb());
+        WebSunucusu.sayfaEkle("/subeler", "Şubeler", new SubeWeb());
+        WebSunucusu.sayfaEkle("/kayit", "Kayıt", new KayitWeb());
     }
 
 }

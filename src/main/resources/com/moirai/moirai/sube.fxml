@@ -1,5 +1,45 @@
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.control.Label?>
-<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" styleClass="page" fx:controller="com.moirai.moirai.gui.SubeController">
-    <Label text="Şube ve Kontenjan" styleClass="page-title"/>
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.moirai.moirai.gui.SubeController">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+    <Label text="Şube ve Kontenjan" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="8">
+        <TextField fx:id="subeKodAlani" promptText="Şube kodu (BM201-1)" prefWidth="140"/>
+        <ComboBox fx:id="dersSecimi" promptText="Ders" prefWidth="120"/>
+        <TextField fx:id="kontenjanAlani" promptText="Kontenjan" prefWidth="90"/>
+        <ComboBox fx:id="gunSecimi" promptText="Gün" prefWidth="120"/>
+        <TextField fx:id="baslangicAlani" promptText="Başlangıç 10:00" prefWidth="110"/>
+        <TextField fx:id="bitisAlani" promptText="Bitiş 12:00" prefWidth="100"/>
+    </HBox>
+    <HBox spacing="8">
+        <Button text="Aç" onAction="#ac"/>
+        <Button text="Güncelle" onAction="#guncelle"/>
+        <Button text="Sil" onAction="#sil"/>
+        <Button text="Temizle" onAction="#temizle"/>
+    </HBox>
+
+    <HBox spacing="8">
+        <Label text="Filtre:"/>
+        <ComboBox fx:id="filtreDers" prefWidth="140" onAction="#yenile"/>
+        <ComboBox fx:id="filtreGun" prefWidth="140" onAction="#yenile"/>
+    </HBox>
+
+    <TableView fx:id="tablo" prefHeight="420" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="kodSutunu" text="Kod" prefWidth="120"/>
+            <TableColumn fx:id="dersSutunu" text="Ders" prefWidth="100"/>
+            <TableColumn fx:id="gunSutunu" text="Gün" prefWidth="110"/>
+            <TableColumn fx:id="saatSutunu" text="Saat" prefWidth="120"/>
+            <TableColumn fx:id="dolulukSutunu" text="Doluluk" prefWidth="100"/>
+            <TableColumn fx:id="bekleyenSutunu" text="Bekleyen" prefWidth="90"/>
+        </columns>
+    </TableView>
 </VBox>
