@@ -34,9 +34,10 @@
         </Tab>
         <!-- KayitServisi.tumBekleyenler() gelince tablo eklenecek -->
         <Tab text="Bekleme listesi">
-            <VBox>
+            <VBox spacing="12">
                 <padding><Insets top="12"/></padding>
-                <Label text="Kayıt modülü eklenince bekleyen öğrenciler burada görünecek." styleClass="page-subtitle"/>
+                <Label text="Dolu şubelerde sıra bekleyenler. Yer açılınca ilk sıradaki otomatik yerleşir (kuyruk, FIFO)." styleClass="page-subtitle"/>
+                <TableView fx:id="bekleyenTablo" VBox.vgrow="ALWAYS"/>
             </VBox>
         </Tab>
     </TabPane>

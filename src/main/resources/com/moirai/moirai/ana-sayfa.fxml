@@ -36,12 +36,12 @@
             </VBox>
             <VBox spacing="2" styleClass="card" HBox.hgrow="ALWAYS" prefWidth="0" minWidth="150">
                 <Label text="Açık Şube" styleClass="stat-label"/>
-                <Label fx:id="subeSayisi" text="–" styleClass="stat-value"/>
+                <Label fx:id="subeSayisi" styleClass="stat-value"/>
                 <Hyperlink text="Şubeleri Yönet →" styleClass="stat-link" userData="subeButonu" onAction="#sayfayaGit"/>
             </VBox>
             <VBox spacing="2" styleClass="card" HBox.hgrow="ALWAYS" prefWidth="0" minWidth="150">
                 <Label text="Ders Kaydı" styleClass="stat-label"/>
-                <Label fx:id="kayitSayisi" text="–" styleClass="stat-value"/>
+                <Label fx:id="kayitSayisi" styleClass="stat-value"/>
                 <Hyperlink text="Kayıtları Yönet →" styleClass="stat-link" userData="kayitButonu" onAction="#sayfayaGit"/>
             </VBox>
         </HBox>
@@ -55,7 +55,7 @@
             <VBox spacing="16" styleClass="card" HBox.hgrow="ALWAYS" prefWidth="495">
                 <Label text="Şube Doluluğu" styleClass="card-title"/>
                 <VBox fx:id="subeListesi" spacing="12">
-                    <Label text="Şube modülü eklenince doluluklar burada görünecek." styleClass="page-subtitle"/>
+                    
                 </VBox>
             </VBox>
 

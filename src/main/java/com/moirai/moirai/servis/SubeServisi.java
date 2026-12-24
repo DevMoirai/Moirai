@@ -26,27 +26,55 @@ public class SubeServisi {
         return a.baslangicDakika() < b.bitisDakika() && b.baslangicDakika() < a.bitisDakika();
     }
 
+    /**
+     * Şube kuralları (sınırlar Kurallar sınıfında):
+     * kod "DERSKODU-n" biçiminde (BM201-1), kontenjan 1-200, gün Pazartesi-Cuma,
+     * ders 08:00-22:00 arasında, süresi 30 dakika ile 4 saat arasında.
+     */
     private static void kontrolEt(Sube s) {
-        if (s.getKontenjan() <= 0) {
-            throw new IslemHatasi("Kontenjan 0'dan büyük olmalı.");
+        if (s.getSubeKod() == null || !s.getSubeKod().matches("[A-Z]{2,4}[0-9]{3}-[1-9][0-9]?")) {
+            throw new IslemHatasi("Şube kodu ders kodu, tire ve şube numarasından oluşmalı (örnek: BM201-1).");
         }
+        if (!s.getSubeKod().startsWith(s.getDersKod() + "-")) {
+            throw new IslemHatasi("Şube kodu dersin koduyla başlamalı: " + s.getDersKod() + "-1 gibi.");
+        }
+        Kurallar.aralik(s.getKontenjan(), Kurallar.KONTENJAN_EN_AZ, Kurallar.KONTENJAN_EN_COK, "Kontenjan");
         if (gunSirasi(s.getGun()) < 0) {
             throw new IslemHatasi("Geçersiz gün: " + s.getGun());
         }
-        try {
-            if (s.baslangicDakika() >= s.bitisDakika()) {
-                throw new IslemHatasi("Başlangıç saati bitiş saatinden önce olmalı.");
-            }
-        } catch (IllegalArgumentException e) {
-            throw new IslemHatasi("Saat biçimi hatalı (örnek: 10:30).");
+        int bas = Kurallar.saat(s.getBaslangic(), "Başlangıç");
+        int bit = Kurallar.saat(s.getBitis(), "Bitiş");
+        if (bas >= bit) {
+            throw new IslemHatasi("Başlangıç saati bitiş saatinden önce olmalı.");
         }
+        if (bas < Kurallar.GUN_BASLANGICI || bit > Kurallar.GUN_BITISI) {
+            throw new IslemHatasi("Dersler 08:00 ile 22:00 arasında olmalı.");
+        }
+        int sure = bit - bas;
+        if (sure < Kurallar.DERS_SURESI_EN_AZ || sure > Kurallar.DERS_SURESI_EN_COK) {
+            throw new IslemHatasi("Ders süresi 30 dakika ile 4 saat arasında olmalı.");
+        }
+    }
+
+    /** Kodları büyük harfe çevirir, dersin kayıtlı kodunu yazar ("bm201-1" → "BM201-1"). */
+    private static void duzelt(Sube s) {
+        if (s == null) {
+            throw new IslemHatasi("Şube bilgisi boş.");
+        }
+        s.setSubeKod(Kurallar.kod(s.getSubeKod()));
+        s.setGun(Kurallar.kod(s.getGun()));
+        s.setBaslangic(s.getBaslangic() == null ? null : s.getBaslangic().trim());
+        s.setBitis(s.getBitis() == null ? null : s.getBitis().trim());
+        com.moirai.moirai.model.Ders ders = DersServisi.bul(s.getDersKod());
+        if (ders == null) {
+            throw new IslemHatasi("Böyle bir ders yok.");
+        }
+        s.setDersKod(ders.getKod());
     }
 
     public static void ac(Sube s) {
         VeriDeposu d = VeriDeposu.al();
-        if (DersServisi.bul(s.getDersKod()) == null) {
-            throw new IslemHatasi("Böyle bir ders yok.");
-        }
+        duzelt(s);
         kontrolEt(s);
         if (d.subeler.varMi(s.getSubeKod())) {
             throw new IslemHatasi("Bu şube kodu zaten var.");
@@ -58,7 +86,8 @@ public class SubeServisi {
 
     public static void sil(String subeKod) {
         VeriDeposu d = VeriDeposu.al();
-        if (!d.subeler.varMi(subeKod)) {
+        subeKod = Kurallar.kod(subeKod);
+        if (subeKod == null || !d.subeler.varMi(subeKod)) {
             throw new IslemHatasi("Böyle bir şube yok.");
         }
         for (Kayit k : d.kayitlar) {
@@ -73,9 +102,13 @@ public class SubeServisi {
 
     public static void guncelle(Sube s) {
         VeriDeposu d = VeriDeposu.al();
+        duzelt(s);
         Sube eski = d.subeler.bul(s.getSubeKod());
         if (eski == null) {
             throw new IslemHatasi("Böyle bir şube yok.");
+        }
+        if (!eski.getDersKod().equals(s.getDersKod())) {
+            throw new IslemHatasi("Şubenin dersi değiştirilemez. Yeni ders için yeni şube açın.");
         }
         kontrolEt(s);
         int kayitli = kayitliSayisi(s.getSubeKod());
@@ -104,7 +137,10 @@ public class SubeServisi {
     }
 
     public static Sube bul(String subeKod) {
-        return VeriDeposu.al().subeler.bul(subeKod);
+        if (subeKod == null) {
+            return null;
+        }
+        return VeriDeposu.al().subeler.bul(Kurallar.kod(subeKod));
     }
 
     public static BagliListe<Sube> tumu() {

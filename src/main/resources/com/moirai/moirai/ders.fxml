@@ -46,7 +46,7 @@
                     <TextField fx:id="adAlani" promptText="Veri Yapilari" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
 
                     <Label text="Kredi" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                    <TextField fx:id="krediAlani" promptText="1-15" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <TextField fx:id="krediAlani" promptText="1-10" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
 
                     <Label text="Yarıyıl" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
                     <TextField fx:id="yariyilAlani" promptText="1-8" GridPane.rowIndex="3" GridPane.columnIndex="1"/>

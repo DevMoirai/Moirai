@@ -11,7 +11,7 @@ public final class HtmlSablon {
         if (metin==null){
             return "";
         }
-        return metin.replace("&","&amp")
+        return metin.replace("&","&amp;")
                 .replace("<","&lt;")
                 .replace(">","&gt;")
                 .replace("\"","&quot;")
@@ -24,7 +24,7 @@ public final class HtmlSablon {
         for (String b : basliklar){
             sb.append("<th>").append(kacis(b)).append("</th>");
         }
-        sb.append("</tr><thead><tbody>");
+        sb.append("</tr></thead><tbody>");
         if (satirlar!=null){
             for (String[] satir : satirlar){
                 sb.append("<tr>");

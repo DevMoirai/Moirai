@@ -77,7 +77,7 @@ public class OgrenciController {
             Uyari.hata("Silmek için tablodan bir öğrenci seçin.");
             return;
         }
-        if (Uyari.onay(o + " ve bütün notları silinsin mi?")) {
+        if (Uyari.onay(o + " ile ders kayıtları ve notları silinsin mi?")) {
             islemYap(() -> OgrenciServisi.sil(o.getNo()), "Öğrenci silindi.");
         }
     }

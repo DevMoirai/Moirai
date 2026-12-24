@@ -28,14 +28,13 @@ public final class OgrenciServisi {
         d.degistiIsaretle();
     }
 
-    /** Öğrenciyi ve notlarını siler. */
+    /** Öğrenciyi, ders kayıtlarını ve notlarını siler. Boşalan yere bekleyen öğrenci yerleşir. */
     public static void sil(String no) {
         VeriDeposu d = VeriDeposu.al();
-        if (!d.ogrenciler.varMi(no)) {
+        if (no == null || !d.ogrenciler.varMi(no)) {
             throw new IslemHatasi("Öğrenci bulunamadı: " + no);
         }
-        // TODO: KayitServisi (Üye 3) main'e gelince aç:
-        // KayitServisi.ogrenciKayitlariniSil(no);
+        KayitServisi.ogrenciKayitlariniSil(no);
         NotServisi.ogrenciNotlariniSil(no);
         d.ogrenciler.sil(no);
         d.ogrenciAgaci.sil(no);
@@ -135,25 +134,19 @@ public final class OgrenciServisi {
         d.ogrenciAgaci.ekle(o);
     }
 
+    /** Sınırlar Kurallar sınıfında: ad/soyad 2-30 harf, bölüm 2-50 harf, numara 7 rakam, sınıf 1-4. */
     private static void kontrolEt(Ogrenci o) {
-        alanKontrol(o.getNo(), "Numara");
-        alanKontrol(o.getAd(), "Ad");
-        alanKontrol(o.getSoyad(), "Soyad");
-        alanKontrol(o.getBolum(), "Bölüm");
-        if (!o.getNo().matches("[0-9]{7}")) {
+        if (o == null) {
+            throw new IslemHatasi("Öğrenci bilgisi boş");
+        }
+        if (o.getNo() == null || !o.getNo().matches("[0-9]{7}")) {
             throw new IslemHatasi("Numara 7 haneli olmalı");
         }
+        Kurallar.isim(o.getAd(), "Ad", Kurallar.AD_EN_AZ, Kurallar.AD_EN_COK);
+        Kurallar.isim(o.getSoyad(), "Soyad", Kurallar.AD_EN_AZ, Kurallar.AD_EN_COK);
+        Kurallar.isim(o.getBolum(), "Bölüm", Kurallar.AD_EN_AZ, Kurallar.BOLUM_EN_COK);
         if (o.getSinif() < 1 || o.getSinif() > 4) {
             throw new IslemHatasi("Sınıf 1 ile 4 arasında olmalı");
-        }
-    }
-
-    private static void alanKontrol(String deger, String alan) {
-        if (deger == null || deger.isBlank()) {
-            throw new IslemHatasi(alan + " boş olamaz");
-        }
-        if (deger.contains(";")) { // dosyada alan ayırıcı, satırı bozar
-            throw new IslemHatasi(alan + " içinde ';' olamaz");
         }
     }
 }

@@ -25,9 +25,9 @@ class OgrenciWebTest {
     void hazirla() {
         bosalt();
         for (int i = 1; i <= 12; i++) {
-            Ogrenci o = new Ogrenci(String.valueOf(2026000 + i), "Ad" + i, "<b>Soyad</b>", "Bilgisayar", 2);
+            Ogrenci o = new Ogrenci(String.valueOf(2026000 + i), "Ad" + (char) ('A' + i), "<b>Soyad</b>", "Bilgisayar", 2);
             o.setGno(i / 4.0);
-            OgrenciServisi.ekle(o);
+            OgrenciServisi.dosyadanEkle(o); // kaçış testi için kurallardan geçmeyen soyad
         }
         NotServisi.dosyadanEkle(new NotKaydi("2026001", "BM201", 92, "2026-GUZ"));
     }
@@ -43,7 +43,7 @@ class OgrenciWebTest {
     @Test
     void ogrenciBilgisiVeNotlariGorunur() {
         String html = ogrenciSayfasi(" 2026001 ");
-        assertTrue(html.contains("Ad1"));
+        assertTrue(html.contains("AdB"));
         assertTrue(html.contains("BM201"));
         assertTrue(html.contains("AA"));
     }

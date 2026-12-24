@@ -36,7 +36,7 @@ public final class DersServisi {
 
     // ---------------- Ders ekleme / silme / güncelleme ----------------
 
-    /** Kontrollü ekleme: boş alan, kredi 1-15, yarıyıl 1-8 ve aynı kod kontrol edilir. */
+    /** Kontrollü ekleme: kod biçimi, ad 3-60 karakter, kredi 1-10, yarıyıl 1-8 ve aynı kod kontrol edilir. */
     public static void ekle(Ders d) {
         dogrula(d);
         if (dersler().varMi(d.getKod())) {
@@ -54,10 +54,9 @@ public final class DersServisi {
         if (!kayitli(kod)) {
             throw new IslemHatasi("Ders bulunamadı: " + kod);
         }
-        // TODO: SubeServisi (Yusuf) main'e gelince aç:
-        // if (SubeServisi.dersinSubeleriVarMi(kod)) {
-        //     throw new IslemHatasi("Önce şubelerini silin");
-        // }
+        if (SubeServisi.dersinSubeleriVarMi(kod)) {
+            throw new IslemHatasi("Önce " + kod + " dersinin şubelerini silin");
+        }
         dersler().sil(kod);
         graf().dersSil(kod);
         oneriAgaciniKur();
@@ -81,9 +80,12 @@ public final class DersServisi {
         if (d.getKod().contains(";") || d.getAd().contains(";")) {
             throw new IslemHatasi("Ders kodu ve adında ';' karakteri kullanılamaz.");
         }
-        if (d.getKredi() < 1 || d.getKredi() > 15) {
-            throw new IslemHatasi("Kredi 1 ile 15 arasında olmalı.");
+        // Kod: 2-4 harf + 3 rakam (BM201, MT101, FZ101)
+        if (!d.getKod().matches("[A-Z]{2,4}[0-9]{3}")) {
+            throw new IslemHatasi("Ders kodu 2-4 harf ve 3 rakamdan oluşmalı (örnek: BM201).");
         }
+        Kurallar.metin(d.getAd(), "Ders adı", Kurallar.DERS_ADI_EN_AZ, Kurallar.DERS_ADI_EN_COK);
+        Kurallar.aralik(d.getKredi(), Kurallar.KREDI_EN_AZ, Kurallar.KREDI_EN_COK, "Kredi");
         if (d.getYariyil() < 1 || d.getYariyil() > 8) {
             throw new IslemHatasi("Yarıyıl 1 ile 8 arasında olmalı.");
         }
@@ -306,8 +308,14 @@ public final class DersServisi {
         return plan;
     }
 
-    /** Sadece testler için: VeriDeposu'ndaki bütün dersleri ve ön koşulları siler. */
+    /** Sadece testler için: VeriDeposu'ndaki bütün dersleri, ön koşulları ve derslere bağlı şube/kayıtları siler. */
     static void sifirla() {
+        VeriDeposu depo = VeriDeposu.al();
+        depo.kayitlar.temizle();
+        for (com.moirai.moirai.model.Sube s : depo.subeler.tumDegerler()) {
+            depo.subeler.sil(s.getSubeKod());
+            depo.beklemeListeleri.sil(s.getSubeKod());
+        }
         String[] kodlar = graf().tumDersler();
         for (int i = 0; i < kodlar.length; i++) {
             dersler().sil(kodlar[i]);
