@@ -1,5 +1,40 @@
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.control.Label?>
-<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" styleClass="page" fx:controller="com.moirai.moirai.gui.KayitController">
-    <Label text="Ders Kayıtları" styleClass="page-title"/>
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.moirai.moirai.gui.KayitController">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+    <Label text="Ders Kayıtları" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="8">
+        <TextField fx:id="ogrNoAlani" promptText="Öğrenci no" prefWidth="130"/>
+        <ComboBox fx:id="subeSecimi" promptText="Şube" prefWidth="150"/>
+        <TextField fx:id="donemAlani" text="2026-GUZ" prefWidth="110"/>
+        <Button text="Kaydet" onAction="#kaydet"/>
+    </HBox>
+
+    <HBox spacing="8">
+        <Button text="Kaydı sil" onAction="#kayitSil"/>
+        <Button text="Şube değiştir" onAction="#subeDegistir"/>
+    </HBox>
+
+    <HBox spacing="12" VBox.vgrow="ALWAYS">
+        <TableView fx:id="tablo" prefHeight="420" HBox.hgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="ogrSutunu" text="Öğrenci" prefWidth="120"/>
+                <TableColumn fx:id="subeSutunu" text="Şube" prefWidth="120"/>
+                <TableColumn fx:id="donemSutunu" text="Dönem" prefWidth="110"/>
+                <TableColumn fx:id="durumSutunu" text="Durum" prefWidth="110"/>
+            </columns>
+        </TableView>
+        <VBox spacing="6" prefWidth="220">
+            <Label text="Bekleme listesi (sırayla)" style="-fx-font-weight: bold;"/>
+            <ListView fx:id="beklemeListesi" prefHeight="420"/>
+        </VBox>
+    </HBox>
 </VBox>

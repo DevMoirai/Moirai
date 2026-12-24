@@ -1,6 +1,7 @@
 package com.moirai.moirai.veriyapilari.kuyruk;
 
 import java.util.NoSuchElementException;
+import com.moirai.moirai.veriyapilari.BagliListe;
 
 /**
  * İlk giren ilk çıkar (FIFO) mantığıyla çalışan, tek bağlı düğümlerden
@@ -91,5 +92,39 @@ public class Kuyruk<T> {
         bas = null;
         son = null;
         boyut = 0;
+    }
+    public boolean sil(T eleman) {
+        if (eleman == null) {
+            return false;
+        }
+        KuyrukDugumu<T> onceki = null;
+        KuyrukDugumu<T> simdiki = bas;
+        while (simdiki != null) {
+            if (simdiki.veri.equals(eleman)) {
+                if (onceki == null) {
+                    bas = simdiki.sonraki;
+                } else {
+                    onceki.sonraki = simdiki.sonraki;
+                }
+                if (simdiki == son) {
+                    son = onceki;
+                }
+                boyut--;
+                return true;
+            }
+            onceki = simdiki;
+            simdiki = simdiki.sonraki;
+        }
+        return false;
+    }
+
+    public BagliListe<T> listele() {
+        BagliListe<T> liste = new BagliListe<>();
+        KuyrukDugumu<T> simdiki = bas;
+        while (simdiki != null) {
+            liste.ekle(simdiki.veri);
+            simdiki = simdiki.sonraki;
+        }
+        return liste;
     }
 }

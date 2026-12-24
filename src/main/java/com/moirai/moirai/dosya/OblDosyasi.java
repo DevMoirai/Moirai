@@ -1,6 +1,10 @@
 package com.moirai.moirai.dosya;
 
 import com.moirai.moirai.model.Ders;
+import com.moirai.moirai.servis.SubeServisi;
+import com.moirai.moirai.servis.KayitServisi;
+import com.moirai.moirai.model.Sube;
+import com.moirai.moirai.model.Kayit;
 import com.moirai.moirai.model.NotKaydi;
 import com.moirai.moirai.model.Ogrenci;
 import com.moirai.moirai.servis.DersServisi;
@@ -63,8 +67,8 @@ public final class OblDosyasi {
                             }
                             DersServisi.dosyadanOnKosulEkle(p[1].trim(), p[0].trim());
                         }
-                        // case "SUBE" -> SubeServisi.dosyadanEkle(Sube.satirdanOku(s));
-                        // case "KAYIT" -> KayitServisi.dosyadanEkle(Kayit.satirdanOku(s));
+                        case "SUBE" -> SubeServisi.dosyadanEkle(Sube.satirdanOku(s));
+                        case "KAYIT" -> KayitServisi.dosyadanEkle(Kayit.satirdanOku(s));
                         case "NOT" -> NotServisi.dosyadanEkle(NotKaydi.satirdanOku(s));
                         default -> hataliSatir++;
                     }
@@ -101,9 +105,14 @@ public final class OblDosyasi {
         }
 
         sb.append("\n[SUBE]\n");
-
+        for (Sube s : SubeServisi.tumu()) {
+            sb.append(s.satiraCevir()).append('\n');
+        }
 
         sb.append("\n[KAYIT]\n");
+        for (Kayit k : KayitServisi.tumu()) {
+            sb.append(k.satiraCevir()).append('\n');
+        }
 
         sb.append("\n[NOT]\n");
         for (NotKaydi n:NotServisi.tumu()){
