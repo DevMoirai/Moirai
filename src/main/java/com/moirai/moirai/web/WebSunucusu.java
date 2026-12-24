@@ -19,6 +19,8 @@ import java.util.concurrent.TimeUnit;
 
 public final class WebSunucusu {
     private static HttpServer sunucu;
+    /** Ağa açık, sadece /dogrula sayfasını sunan ikinci sunucu (telefondan QR okutmak için). */
+    private static HttpServer dogrulamaSunucusu;
     private static final BagliListe<String[]>menuler=new BagliListe<>();
 
     private WebSunucusu(){
@@ -34,7 +36,19 @@ public final class WebSunucusu {
 
     public static void sayfaEkle(String yol,String menuAdi,WebSayfasi s){
         menuler.ekle(new String[]{yol,menuAdi});
-        sunucu.createContext(yol,istek -> cevapla(istek,yol,menuAdi,s));
+        sunucu.createContext(yol,istek -> cevapla(istek,yol,menuAdi,s,null));
+    }
+
+    /**
+     * Doğrulama sunucusu bütün ağ kartlarını dinler ki aynı Wi-Fi'daki telefon bağlanabilsin.
+     * Üzerinde sadece okuma yapan /dogrula vardır; not ve kayıt formları 127.0.0.1'de kalır.
+     */
+    public static void dogrulamaBaslat(int port) throws IOException{
+        dogrulamaSunucusu=HttpServer.create(new InetSocketAddress("0.0.0.0",port),0);
+        dogrulamaSunucusu.setExecutor(Executors.newFixedThreadPool(2));
+        WebSayfasi s=new BelgeWeb(true);
+        dogrulamaSunucusu.createContext("/dogrula",istek -> cevapla(istek,"/dogrula","Belge Doğrulama",s,""));
+        dogrulamaSunucusu.start();
     }
 
     public static void durdur(){
@@ -42,12 +56,18 @@ public final class WebSunucusu {
             sunucu.stop(0);
             sunucu=null;
         }
+        if (dogrulamaSunucusu!=null){
+            dogrulamaSunucusu.stop(0);
+            dogrulamaSunucusu=null;
+        }
     }
 
-    private static void cevapla(HttpExchange istek,String yol,String menuAdi,WebSayfasi s) throws IOException{
+    /** menuHtml null ise ana menü kullanılır; doğrulama sayfasında menü gösterilmez. */
+    private static void cevapla(HttpExchange istek,String yol,String menuAdi,WebSayfasi s,String menuHtml) throws IOException{
+        String menu = menuHtml != null ? menuHtml : menuOlustur();
         String istekYolu = istek.getRequestURI().getPath();
         if (yol.equals("/") && !istekYolu.equals("/")){
-            gonder(istek,404,HtmlSablon.sayfa("Bulunamadı","<div class='hata'>404 - Sayfa Bulunamadı.</div>",menuOlustur()));
+            gonder(istek,404,HtmlSablon.sayfa("Bulunamadı","<div class='hata'>404 - Sayfa Bulunamadı.</div>",menu));
             return;
         }
 
@@ -68,7 +88,7 @@ public final class WebSunucusu {
             govde="<div class='hata'>Zaman aşımı veya sunucu hatası.</div>";
         }
 
-        String tamHtml = HtmlSablon.sayfa(menuAdi, govde, menuOlustur());
+        String tamHtml = HtmlSablon.sayfa(menuAdi, govde, menu);
         gonder(istek, 200, tamHtml);
 
     }

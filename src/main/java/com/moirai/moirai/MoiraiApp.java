@@ -4,6 +4,7 @@ import com.moirai.moirai.dosya.OblDosyasi;
 import com.moirai.moirai.gui.AnaPencereController;
 import com.moirai.moirai.gui.Uyari;
 import com.moirai.moirai.servis.VeriDeposu;
+import com.moirai.moirai.servis.BelgeServisi;
 import com.moirai.moirai.web.WebSunucusu;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -46,6 +47,11 @@ private Timeline otomatikKayit;
     try {
         WebSunucusu.baslat(8080);
         webMesaj="Web: http://localhost:8080";
+        try {
+            WebSunucusu.dogrulamaBaslat(BelgeServisi.DOGRULAMA_PORTU);
+        } catch (IOException e) {
+            webMesaj+=" (QR doğrulama açılmadı: port dolu)";
+        }
     }catch (IOException e){
         webMesaj="Web arayüzü açılmadı: port dolu";
     }

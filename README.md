@@ -274,13 +274,23 @@ Uygulama açıkken `http://localhost:8080` adresinde küçük bir web arayüzü 
 | `/subeler` | Şube doluluk tablosu |
 | `/kayit` | Ders kaydı formu ve bekleme sırası sorgusu |
 | `/not` | Not girişi ve not listesi |
+| `/belge` | Yazdırılabilir öğrenci belgesi (transkript) ve doğrulama QR'ı |
+
+### QR'lı öğrenci belgesi
+
+Öğrenci Yönetimi'nde bir öğrenci seçip **Belge (QR)** butonuna basınca (ya da webde `/belge`) öğrencinin bilgileri ve notlarından üretilen 12 karakterlik bir doğrulama kodu ve QR kod çıkar. QR, `http://<bilgisayarın ağ IP'si>:8081/dogrula?no=...&kod=...` adresini taşır. Aynı Wi-Fi'daki bir telefonla okutulunca kod o anki kayıtlarla yeniden hesaplanır: tutarsa "Belge geçerli" ve notlar, not ya da bilgi sonradan değiştiyse "Belge geçersiz" görünür.
+
+- Kod `servis/BelgeServisi` içinde kendi yazdığımız polinom hash ile üretilir (hash tablosundaki fonksiyonun 64 bitlik hali, gizli bir ek ile).
+- QR'ın kare matrisini ZXing kütüphanesi hesaplar, çizimi biz yaparız (webde SVG, uygulamada Canvas).
+- Ağa sadece 8081'deki doğrulama sayfası açılır, o da yalnızca okur. Not ve kayıt formlarının olduğu 8080 yine sadece bu bilgisayardan açılır.
+- Windows ilk açılışta güvenlik duvarı izni sorarsa "Özel ağlar" için izin verilmelidir.
 
 ## Kurulum ve çalıştırma
 
 1. JDK 17 kurulu olmalıdır. Maven ayrıca gerekmez, depodaki `mvnw` onu indirir.
 2. Depoyu klonlayın: `git clone https://github.com/DevMoirai/Moirai.git`
 3. Uygulamayı başlatın: Windows'ta `mvnw.cmd javafx:run`, macOS/Linux'ta `./mvnw javafx:run`. IntelliJ IDEA ile `pom.xml` açılıp `Launcher` sınıfı da çalıştırılabilir.
-4. Testleri çalıştırın: `mvnw.cmd test` (JUnit 5, 121 test).
+4. Testleri çalıştırın: `mvnw.cmd test` (JUnit 5, 127 test).
 
 ## Testler
 

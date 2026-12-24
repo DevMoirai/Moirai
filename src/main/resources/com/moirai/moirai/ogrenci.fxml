@@ -29,6 +29,7 @@
             <Button text="Güncelle" onAction="#guncelle" styleClass="secondary-button"/>
             <Button text="Sil" onAction="#sil" styleClass="danger-button"/>
             <Button text="Temizle" onAction="#temizle" styleClass="secondary-button"/>
+            <Button text="Belge (QR)" onAction="#belgeGoster" styleClass="secondary-button"/>
         </HBox>
     </VBox>
 

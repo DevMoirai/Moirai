@@ -14,6 +14,7 @@ public final class WebSayfalari {
         WebSunucusu.sayfaEkle("/plan", "Dönem Planı", new PlanWeb());
         WebSunucusu.sayfaEkle("/subeler", "Şubeler", new SubeWeb());
         WebSunucusu.sayfaEkle("/kayit", "Kayıt", new KayitWeb());
+        WebSunucusu.sayfaEkle("/belge", "Belge (QR)", new BelgeWeb(false));
     }
 
 }
