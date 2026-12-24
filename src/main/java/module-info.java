@@ -3,6 +3,7 @@ module com.moirai.moirai {
     requires javafx.fxml;
     requires jdk.httpserver;
     requires java.sql;
+    requires com.google.zxing;
 
 
     opens com.moirai.moirai to javafx.fxml;
